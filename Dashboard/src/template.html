@@ -1,531 +1,255 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="{{lang}}">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>{{meta_title}}</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-
+/* ---- page model: correct by construction -----------------------------------------------
+   A4 is 210 x 297mm. The sheet is 296.8mm so it can never exceed the page, and the body
+   carries no padding: the previous template had width:794px (A4 is 793.7px) plus a 48px
+   body padding, which paginated onto a second sheet. No fixed heights below the sheet. */
 @page{size:A4 portrait;margin:0;}
-@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}body{margin:0;background:white;padding:0;}.no-print{display:none;}}
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{margin:0;padding:0;background:#B0A898;font-family:'DM Sans',system-ui,sans-serif;}
+@media print{html,body{background:#fff;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+
 :root{
   --cream:#F4EFE4;--cream-mid:#EDE5D0;--cream-dark:#D9CEBC;
-  --forest:#2D5016;--forest-mid:#3D6B1F;--crimson:#7D1A1A;--gold:#B8922A;
+  --forest:#2D5016;--crimson:#7D1A1A;--gold:#B8922A;
   --charcoal:#1A1A1A;--text-body:#2C2C2C;--text-sub:#4A4540;
-  --mid-gray:#6A6355;--light-gray:#9A9080;--pad:26px;
+  --mid-gray:#6A6355;--light-gray:#9A9080;--pad:6.8mm;
+  --sans:'DM Sans',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;--mono:'DM Mono',ui-monospace,monospace;
 }
-body{background:#B0A898;font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-items:center;padding:0 0 48px;gap:14px;min-height:100vh;}
-.print-hint{background:var(--forest);color:var(--cream);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.5px;padding:8px 20px;}
-.a4{width:794px;height:1123px;max-height:1123px;background:var(--cream);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 56px rgba(0,0,0,.32);}
-@media print{.a4{width:210mm;height:297mm;box-shadow:none;}}
-.accent-bar{height:5px;background:linear-gradient(90deg,var(--forest) 55%,var(--crimson) 100%);flex-shrink:0;}
 
-/* Header — no photo, full width */
-.header{display:grid;grid-template-columns:1fr;align-items:center;padding:12px var(--pad) 10px;border-bottom:1.5px solid var(--forest);flex-shrink:0;}
-.eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--crimson);margin-bottom:3px;}
-.name{font-family:'Playfair Display',serif;font-size:50px;font-weight:900;line-height:.88;color:var(--charcoal);letter-spacing:-1.5px;}
+.sheet{
+  width:210mm;height:296.8mm;overflow:hidden;
+  background:var(--cream);display:flex;flex-direction:column;
+  margin:0 auto;box-shadow:0 12px 56px rgba(0,0,0,.32);
+}
+@media print{.sheet{box-shadow:none;}}
+
+.accent-bar{height:1.3mm;flex-shrink:0;background:linear-gradient(90deg,var(--forest) 55%,var(--crimson) 100%);}
+
+/* ---- header -------------------------------------------------------------------------- */
+.header{padding:3.2mm var(--pad) 2.6mm;border-bottom:.4mm solid var(--forest);flex-shrink:0;}
+.name{font-family:var(--serif);font-size:13.2mm;font-weight:900;line-height:.88;
+      letter-spacing:-.4mm;color:var(--charcoal);}
 .name span{color:var(--forest);}
-.title-line{margin-top:7px;font-size:11px;color:var(--text-sub);}
-.title-line strong{color:var(--forest-mid);font-weight:500;}
-.contact-row{margin-top:8px;display:flex;flex-wrap:wrap;gap:5px 16px;}
-.c-item{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:9px;color:var(--text-sub);text-decoration:none;}
-.c-item svg{width:10px;height:10px;fill:var(--forest);flex-shrink:0;}
-.c-item a{color:inherit;text-decoration:none;}
-.c-item a:hover{color:var(--forest);}
+.tagline{margin-top:2mm;font-size:2.9mm;line-height:1.45;color:var(--text-sub);max-width:150mm;}
+.tagline strong{color:var(--forest);font-weight:500;}
+.contact{margin-top:2mm;display:flex;flex-wrap:wrap;gap:1mm 6mm;
+         font-family:var(--mono);font-size:2.3mm;color:var(--text-sub);}
+.contact a{color:inherit;text-decoration:none;}
 
-/* KPI */
-.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1.5px solid var(--forest);flex-shrink:0;}
-.kpi-cell{padding:0px var(--pad) 7px;border-right:1px solid var(--cream-dark);display:flex;flex-direction:column;gap:2px;}
+/* ---- kpi strip ----------------------------------------------------------------------- */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:.4mm solid var(--forest);flex-shrink:0;}
+.kpi-cell{padding:1.6mm var(--pad) 1.8mm;border-right:.3mm solid var(--cream-dark);}
 .kpi-cell:last-child{border-right:none;}
-.kpi-num{font-family:'Playfair Display',serif;font-size:27px;font-weight:900;color:var(--forest);line-height:1;display:flex;align-items:baseline;gap:2px;}
-.kpi-unit{font-family:'DM Mono',monospace;font-size:13px;color:var(--crimson);font-weight:500;}
-.kpi-lbl{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--charcoal);margin-top:2px;}
-.kpi-sub{font-size:10px;color:var(--text-sub);font-weight:400;}
+.kpi-num{font-family:var(--serif);font-size:7mm;font-weight:900;color:var(--forest);line-height:1;}
+.kpi-num i{font-family:var(--mono);font-size:3.4mm;font-style:normal;color:var(--crimson);margin-left:.4mm;}
+.kpi-lbl{font-family:var(--mono);font-size:2.1mm;letter-spacing:.45mm;text-transform:uppercase;
+         color:var(--charcoal);margin-top:1mm;}
+.kpi-sub{font-size:2.5mm;color:var(--text-sub);margin-top:.4mm;}
 
-/* Über mich */
-.uber-band{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--forest);flex-shrink:0;}
-.uber-cell{padding:9px var(--pad);border-right:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:2px;}
-.uber-cell:last-child{border-right:none;}
-.uber-lbl{font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(244,239,228,.45);}
-.uber-val{font-size:11px;color:var(--cream);line-height:1.5;}
-.uber-val strong{color:#A8D070;font-weight:500;}
+/* ---- hero band ----------------------------------------------------------------------- */
+.hero{display:grid;grid-template-columns:repeat(3,1fr);background:var(--forest);flex-shrink:0;}
+.hero-cell{padding:2.2mm var(--pad);border-right:.3mm solid rgba(255,255,255,.1);}
+.hero-cell:last-child{border-right:none;}
+.hero-lbl{font-family:var(--mono);font-size:1.9mm;letter-spacing:.5mm;text-transform:uppercase;
+          color:rgba(244,239,228,.45);}
+.hero-val{font-size:2.8mm;line-height:1.45;color:var(--cream);margin-top:.6mm;}
+.hero-val strong{color:#A8D070;font-weight:500;}
 
-/* Section labels */
-.sec-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--crimson);margin-bottom:1px;}
-.sec-title{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--charcoal);padding-bottom:5px;border-bottom:1px solid var(--cream-dark);margin-bottom:4px;}
+.sec-label{font-family:var(--mono);font-size:2mm;letter-spacing:.6mm;text-transform:uppercase;
+           color:var(--crimson);}
+.sec-title{font-family:var(--serif);font-size:3.4mm;font-weight:700;color:var(--charcoal);}
 
-/* PIP BAND — more bottom padding */
-.pip-band{flex-shrink:0;padding:6px var(--pad) 10px;border-bottom:1.5px solid var(--cream-dark);overflow:hidden;}
-.pip-band-header{display:flex;justify-content:flex-start;gap:12px;align-items:baseline;margin-bottom:4px;}
-.pip-band-subtitle{font-family:'DM Mono',monospace;font-size:7.5px;color:var(--light-gray);letter-spacing:.5px;}
-.pip-row-wrap{display:flex;align-items:flex-start;gap:12px;padding-bottom:6px;}
-.pip-half{display:flex;flex-direction:column;gap:1px;min-width:0;min-height:0;align-self:start;flex:1;}
-.pip-half-lbl{font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--mid-gray);padding-bottom:4px;border-bottom:1px dotted var(--cream-dark);margin-bottom:4px;}
-.pip-half-sep{width:1px;background:var(--cream-dark);flex-shrink:0;align-self:stretch;}
-.pip-cols{display:flex;flex-direction:column;gap:4px;align-items:flex-start;margin-top:0;}
-.pip-col{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;flex:1;}
-.pip-col-name{font-family:'DM Mono',monospace;font-size:7px;color:var(--text-sub);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;}
-.pip-2x5{display:grid;grid-template-columns:repeat(10,9px);grid-template-rows:1fr;gap:4.25px;}
-.p{width:9px;height:9px;border-radius:1px;border:1.5px solid var(--cream-dark);background:transparent;}
+/* ---- pip band (fragment) -------------------------------------------------------------- */
+.pip-band{padding:1.8mm var(--pad) 2.2mm;border-bottom:.4mm solid var(--cream-dark);flex-shrink:0;}
+.pip-band-header{display:flex;gap:3mm;align-items:baseline;margin-bottom:1.2mm;}
+.pip-band-subtitle{font-family:var(--mono);font-size:1.9mm;color:var(--light-gray);}
+.pip-row-wrap{display:flex;align-items:flex-start;gap:3mm;}
+.pip-half{display:flex;flex-direction:column;flex:1;min-width:0;}
+.pip-half-sep{width:.3mm;background:var(--cream-dark);align-self:stretch;}
+.pip-half-lbl{font-family:var(--mono);font-size:1.9mm;letter-spacing:.45mm;text-transform:uppercase;
+              color:var(--mid-gray);padding-bottom:1mm;border-bottom:.2mm dotted var(--cream-dark);margin-bottom:1mm;}
+.pip-cols{display:flex;flex-direction:column;gap:1mm;}
+.pip-col{display:flex;flex-direction:column;gap:.5mm;min-width:0;}
+.pip-col-name{font-family:var(--mono);font-size:1.85mm;color:var(--text-sub);
+              white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pip-2x5{display:grid;grid-template-columns:repeat(10,2.4mm);gap:1.1mm;}
+.p{width:2.4mm;height:2.4mm;border-radius:.3mm;border:.4mm solid var(--cream-dark);background:transparent;}
 .p.cr{background:var(--crimson);border-color:var(--crimson);}
 .p.fo{background:var(--forest);border-color:var(--forest);}
 .p.go{background:var(--gold);border-color:var(--gold);}
 .p.la{background:var(--forest);border-color:var(--forest);border-radius:50%;}
+.ats{margin-top:1.6mm;padding-top:1.2mm;border-top:.2mm dotted var(--cream-dark);
+     font-family:var(--mono);font-size:1.35mm;line-height:1.5;color:var(--light-gray);}
 
-/* ATS block — pushed down with more margin */
-.ats-block{
-  font-family:'DM Mono',monospace;font-size:5.5px;color:var(--light-gray);
-  letter-spacing:.3px;padding:2px 0 1px;margin-top:10px;
-  border-top:1px dotted var(--cream-dark);line-height:1.8;
-}
+/* ---- projects band --------------------------------------------------------------------- */
+.projects{background:var(--forest);flex:0 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;}
+.proj-label{font-family:var(--mono);font-size:1.9mm;letter-spacing:.6mm;text-transform:uppercase;
+            color:rgba(244,239,228,.42);padding:1.6mm var(--pad) 0;}
+.proj-row{display:grid;grid-template-columns:repeat(3,1fr);flex-shrink:0;}
+.proj-cell{padding:1.4mm var(--pad) 2.2mm;border-right:.3mm solid rgba(255,255,255,.1);display:flex;flex-direction:column;}
+.proj-cell:last-child{border-right:none;}
+.proj-name{font-family:var(--serif);font-size:3mm;font-weight:700;color:var(--cream);line-height:1.15;}
+.proj-flow{display:flex;flex-wrap:wrap;align-items:center;gap:.5mm;margin:1.4mm 0 1.2mm;}
+.fn{font-family:var(--mono);font-size:1.7mm;color:var(--cream);background:rgba(255,255,255,.11);
+    padding:.3mm .9mm;border-radius:.5mm;white-space:nowrap;}
+.fa{font-size:1.9mm;line-height:1;color:rgba(244,239,228,.4);}
+.proj-claim{font-size:2.35mm;line-height:1.45;color:rgba(244,239,228,.93);}
+.proj-status{font-family:var(--mono);font-size:1.7mm;letter-spacing:.1mm;color:#A8D070;margin-top:1.2mm;}
+.matrix{display:grid;grid-template-columns:24mm repeat(3,1fr);align-items:center;align-content:start;
+        border-top:.3mm solid rgba(255,255,255,.12);margin-top:.4mm;padding:.9mm var(--pad) 1.6mm;}
+.mx-corner{}
+.mx-head{font-family:var(--mono);font-size:1.6mm;letter-spacing:.45mm;text-transform:uppercase;
+         color:rgba(244,239,228,.45);padding:.9mm 0 .5mm .6mm;}
+.mx-stage{font-family:var(--mono);font-size:1.7mm;letter-spacing:.2mm;color:rgba(244,239,228,.72);
+          padding:.3mm 0;text-transform:uppercase;}
+.mx-stage-cov{color:#A8D070;border-top:.2mm solid rgba(255,255,255,.12);padding-top:.8mm;}
+.mx-cell{display:flex;align-items:center;gap:1mm;padding:.3mm 0 .3mm .6mm;}
+.mx-cell i{width:1.3mm;height:1.3mm;border-radius:.3mm;border:.3mm solid rgba(244,239,228,.28);flex-shrink:0;}
+.mx-cell.on i{background:var(--gold);border-color:var(--gold);}
+.mx-cell span{font-family:var(--mono);font-size:1.7mm;color:var(--cream);}
+.mx-cov{font-family:var(--mono);font-size:1.8mm;color:#A8D070;border-top:.2mm solid rgba(255,255,255,.12);padding-top:.8mm;}
 
-/* RADAR BAND — more space between section label and radar titles */
-.radar-band{flex-shrink:0;display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;border-bottom:1.5px solid var(--cream-dark);padding:6px 0 2px;}
-.radar-col{display:flex;flex-direction:column;align-items:center;padding:0 10px;gap:4px;}
-.radar-col-lbl{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-sub);text-align:center;margin-bottom:2px;}
-.radar-band-sep{background:var(--cream-dark);}
 
-/* BOTTOM SECTION — compact */
-.bottom-cols{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0;padding-top:0;}
-.bottom-left{border-right:1.5px solid var(--cream-dark);padding:5px var(--pad) 3px;display:flex;flex-direction:column;}
-.bottom-right{padding:5px var(--pad) 3px;}
+/* ---- education, horizontal ------------------------------------------------------------ */
+.edu{padding:2.2mm var(--pad) 2.4mm;border-bottom:.4mm solid var(--cream-dark);flex-shrink:0;}
+.edu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4mm 4mm;margin-top:1.4mm;}
+.edu-item{padding-left:2mm;}
+.edu-item.fo{border-left:.6mm solid var(--forest);}
+.edu-item.go{border-left:.6mm solid var(--gold);}
+.edu-item.gr{border-left:.5mm solid var(--cream-dark);}
+.edu-name{font-size:2.4mm;font-weight:500;color:var(--charcoal);line-height:1.3;}
+.edu-meta{font-family:var(--mono);font-size:1.8mm;color:var(--mid-gray);line-height:1.35;margin-top:.3mm;}
+.edu-desc{font-size:2.1mm;color:var(--text-sub);line-height:1.35;margin-top:.3mm;}
 
-/* Donut */
-.donut-section{display:flex;align-items:center;gap:16px;}
-.donut-spacer{flex:1;display:flex;align-items:center;}
-.donut-wrap{position:relative;flex-shrink:0;}
-.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;}
-.donut-center-num{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--charcoal);line-height:1;}
-.donut-center-lbl{font-family:'DM Mono',monospace;font-size:7px;letter-spacing:1px;color:var(--light-gray);text-transform:uppercase;margin-top:2px;}
-.icon-grid{display:flex;flex-direction:column;gap:6px;flex:1;}
-.icon-row{display:flex;align-items:center;gap:8px;}
-.icon-box{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:2px;}
-.icon-box svg{width:15px;height:15px;}
-.icon-box.hospo{background:rgba(184,146,42,.13);}
-.icon-box.hospo svg{fill:var(--gold);}
-.icon-box.data{background:rgba(45,80,22,.12);}
-.icon-box.data svg{fill:var(--forest);}
-.icon-box.lang{background:rgba(125,26,26,.10);}
-.icon-box.lang svg{fill:var(--crimson);}
-.icon-info{display:flex;flex-direction:column;gap:1px;}
-.icon-domain{font-size:11px;font-weight:500;color:var(--charcoal);}
-.icon-sub{font-family:'DM Mono',monospace;font-size:8px;color:var(--mid-gray);}
-.icon-pct{margin-left:auto;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;flex-shrink:0;}
-.icon-pct.hospo{color:var(--gold);}
-.icon-pct.data{color:var(--forest);}
-.icon-pct.lang{color:var(--crimson);}
-
-/* Education */
-.edu-list{display:flex;flex-direction:column;gap:7px;margin-top:5px;}
-.edu-item{padding-left:9px;}
-.edu-item.fo{border-left:2.5px solid var(--forest);}
-.edu-item.go{border-left:2.5px solid var(--gold);}
-.edu-item.gr{border-left:2px solid var(--cream-dark);}
-.edu-name{font-size:11px;font-weight:500;color:var(--charcoal);}
-.edu-meta{font-family:'DM Mono',monospace;font-size:8.5px;margin-top:2px;}
-.edu-meta.cr{color:var(--crimson);}
-.edu-meta.go{color:var(--gold);}
-.edu-meta.gr{color:var(--mid-gray);}
-.edu-desc{font-size:10px;color:var(--text-sub);font-weight:300;line-height:1.45;margin-top:2px;}
-
-/* Timeline */
-.timeline-strip{flex-shrink:0;border-top:1.5px solid var(--forest);padding:7px var(--pad);background:var(--cream);}
-.timeline-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
-.tl-legend{display:flex;gap:14px;}
-.tl-legend-item{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:8px;color:var(--text-sub);}
-.tl-legend-dot{width:8px;height:8px;border-radius:1px;}
-
-/* Bottom bar */
-.bottom-bar{background:var(--forest);padding:7px var(--pad);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
-.bottom-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:10px;color:var(--cream);opacity:.9;}
-.bottom-mono{font-family:'DM Mono',monospace;font-size:8px;color:var(--gold);letter-spacing:1px;}
-
-/* Radar SVG — FIXED label alignment */
-.radar-svg{width:230px;height:168px;}
-.radar-svg .grid-poly{fill:none;stroke:rgba(0,0,0,0.07);stroke-width:0.6;}
-.radar-svg .axis-line{fill:none;stroke:rgba(0,0,0,0.07);stroke-width:0.6;}
-.radar-svg .radar-shape{stroke-width:2;}
-.radar-svg .radar-dot{r:3;}
-.radar-svg .radar-label{font:400 8px "DM Sans",sans-serif;fill:#3A3530;}
-.radar-svg .radar-label.top{text-anchor:middle;dominant-baseline:auto;}
-.radar-svg .radar-label.top-right{text-anchor:start;dominant-baseline:middle;}
-.radar-svg .radar-label.bottom-right{text-anchor:start;dominant-baseline:hanging;}
-.radar-svg .radar-label.bottom{text-anchor:middle;dominant-baseline:hanging;}
-.radar-svg .radar-label.bottom-left{text-anchor:end;dominant-baseline:hanging;}
-.radar-svg .radar-label.top-left{text-anchor:end;dominant-baseline:middle;}
-
-/* Donut ring (CSS conic-gradient) */
-.donut-ring{width:106px;height:106px;border-radius:50%;background:conic-gradient(var(--gold) 0% 65%,var(--forest) 65% 85%,var(--crimson) 85% 100%);-webkit-mask:radial-gradient(transparent 30px,#000 31px,#000 42px,transparent 43px);mask:radial-gradient(transparent 30px,#000 31px,#000 42px,transparent 43px);}
-
-/* Timeline chart (div-based lollipop) — stems FROM axis, dot at TIP, labels below bar */
-.timeline-chart{position:relative;height:200px;margin-top:4px;}
-.timeline-axis{position:absolute;left:24px;right:24px;top:50%;height:2px;background:var(--cream-dark);transform:translateY(-50%);}
-.timeline-tick{position:absolute;width:1px;height:6px;background:var(--mid-gray);top:50%;transform:translateY(-50%);z-index:1;}
-.timeline-year{position:absolute;top:calc(50% + 12px);font:500 8px "DM Mono",monospace;color:var(--mid-gray);text-align:left;}
-
-.timeline-role{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;transform:translateX(-50%);}
+/* ---- timeline: absorbs the remaining height, so nothing can overflow ------------------- */
+.timeline{flex:0 0 auto;display:flex;flex-direction:column;padding:2.2mm var(--pad) 0;}
+.timeline-header{display:flex;justify-content:space-between;align-items:baseline;flex-shrink:0;}
+.tl-legend{display:flex;gap:3.4mm;font-family:var(--mono);font-size:1.8mm;color:var(--text-sub);}
+.tl-legend-item{display:flex;align-items:center;gap:1.2mm;}
+.tl-legend-dot{width:1.6mm;height:1.6mm;border-radius:50%;}
+.timeline-chart{position:relative;height:52mm;margin-top:1.2mm;}
+.timeline-axis{position:absolute;left:0;right:0;top:50%;height:.45mm;background:var(--cream-dark);
+               transform:translateY(-50%);z-index:1;}
+.timeline-tick{position:absolute;top:50%;width:.2mm;height:1.6mm;background:var(--light-gray);
+               transform:translate(-50%,-50%);}
+.timeline-year{position:absolute;top:calc(50% + 1.6mm);transform:translateX(-50%);
+               font-family:var(--mono);font-size:1.7mm;color:var(--light-gray);}
+.timeline-role{position:absolute;display:flex;flex-direction:column;align-items:flex-start;}
 .timeline-role.top{bottom:50%;}
 .timeline-role.bottom{top:50%;}
+.tl-stem{width:.4mm;}
+.tl-dot{width:1.7mm;height:1.7mm;border-radius:50%;margin-left:-.65mm;}
+.tl-bar{height:.85mm;border-radius:.45mm;margin-left:-.2mm;}
+.tl-labels{white-space:nowrap;padding:.4mm 0;}
+.tl-label-name{font-size:2.15mm;font-weight:500;line-height:1.2;}
+.tl-label-sub{font-family:var(--mono);font-size:1.65mm;color:var(--light-gray);line-height:1.25;}
 
-.tl-stem{width:2px;flex-shrink:0;opacity:0.6;align-self:center;}
-.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;border:2px solid var(--cream);box-shadow:0 1px 3px rgba(0,0,0,0.2);align-self:center;}
-.tl-bar{height:3px;border-radius:2px;position:absolute;left:50%;}
-.timeline-role.top .tl-bar{bottom:calc(50% + 8px);}
-.timeline-role.bottom .tl-bar{top:calc(50% + 8px);}
-
-.tl-labels{white-space:nowrap;display:flex;flex-direction:column;align-items:flex-start;margin-left:calc(50% + 6px);margin-top:5px;}
-.tl-label-name{font:600 9px "DM Sans",sans-serif;text-align:left;}
-.tl-label-sub{font:300 8px "DM Sans",sans-serif;color:var(--mid-gray);text-align:left;}
-
+/* ---- footer ---------------------------------------------------------------------------- */
+.footer{display:flex;justify-content:space-between;align-items:center;
+        background:var(--forest);color:var(--cream);padding:1.8mm var(--pad);flex-shrink:0;}
+.footer-quote{font-family:var(--serif);font-style:italic;font-weight:700;font-size:2.6mm;opacity:.92;}
+.footer-link{font-family:var(--mono);font-size:2.2mm;color:inherit;text-decoration:none;}
 </style>
-<script>(function(){if(window.innerWidth<481){var p=location.pathname.split('/'),f=p.pop();location.href=p.join('/')+'/mobile/'+f;}})();</script>
 </head>
 <body>
 
+<div class="sheet">
+  <div class="accent-bar"></div>
 
-<div class="a4">
-<div class="accent-bar"></div>
-
-<header class="header">
-  <div>
+  <header class="header">
     <div class="name">{{name}} <span>{{last_name}}</span></div>
-    <div class="title-line"><strong>{{skills_technologies}}</strong></div>
-    <div class="contact-row">
-      <span class="c-item">
-        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-        <a href="mailto:b.pingarron.c@gmail.com" class="c-item">b.pingarron.c@gmail.com</a>
-      </span>
-      <span class="c-item">
-        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
-        <a href="https://github.com/B-Pingarron" target="_blank" class="c-item">github.com/B-Pingarron</a>
-      </span>
-       <span class="c-item">
-         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-         <a href="{{link_classic_url}}" target="_blank" class="c-item">{{link_classic}}</a>
-       </span>
-      <span class="c-item">
-        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-        Berlin, DE
-      </span>
+    <div class="tagline"><strong>{{skills_technologies}}</strong></div>
+    <div class="contact">
+      <span>Berlin, DE</span>
+      <span>b.pingarron.c@gmail.com</span>
+      <span>+49 176 84 18 27 55</span>
+      <a href="https://github.com/B-Pingarron">github.com/B-Pingarron</a>
     </div>
+  </header>
+
+  <div class="kpi">
+    <div class="kpi-cell"><div class="kpi-num">10<i>+</i></div><div class="kpi-lbl">{{kpi_1_title}}</div><div class="kpi-sub">{{kpi_1_sub}}</div></div>
+    <div class="kpi-cell"><div class="kpi-num">2<i>&times;</i></div><div class="kpi-lbl">{{kpi_2_title}}</div><div class="kpi-sub">{{kpi_2_sub}}</div></div>
+    <div class="kpi-cell"><div class="kpi-num">3</div><div class="kpi-lbl">{{kpi_3_title}}</div><div class="kpi-sub">{{kpi_3_sub}}</div></div>
+    <div class="kpi-cell"><div class="kpi-num">7</div><div class="kpi-lbl">{{kpi_4_title}}</div><div class="kpi-sub">{{kpi_4_sub}}</div></div>
   </div>
-</header>
 
-<div class="kpi-strip">
-  <div class="kpi-cell"><div class="kpi-num">10<span class="kpi-unit">+</span></div><div class="kpi-lbl">{{kpi_1_title}}</div><div class="kpi-sub">{{kpi_1_sub}}</div></div>
-  <div class="kpi-cell"><div class="kpi-num">2<span class="kpi-unit">×</span></div><div class="kpi-lbl">{{kpi_2_title}}</div><div class="kpi-sub">{{kpi_2_sub}}</div></div>
-  <div class="kpi-cell"><div class="kpi-num">3</div><div class="kpi-lbl">{{kpi_3_title}}</div><div class="kpi-sub">{{kpi_3_sub}}</div></div>
-  <div class="kpi-cell"><div class="kpi-num">6<span class="kpi-unit">+</span></div><div class="kpi-lbl">{{kpi_4_title}}</div><div class="kpi-sub">{{kpi_4_sub}}</div></div>
-</div>
-
-<div class="uber-band">
-  <div class="uber-cell"><div class="uber-lbl">{{uber_1_title}}</div><div class="uber-val">{{uber_1_desc}}</div></div>
-  <div class="uber-cell"><div class="uber-lbl">{{uber_2_title}}</div><div class="uber-val">{{uber_2_desc}}</div></div>
-  <div class="uber-cell"><div class="uber-lbl">{{uber_3_title}}</div><div class="uber-val">{{uber_3_desc}}</div></div>
-</div>
-
-<!-- // 001 Tool Set -->
-<div class="pip-band">
-  <div class="pip-band-header">
-    <div class="sec-label">{{section_001_label}}</div>
-    <div class="pip-band-subtitle">{{pip_band_subtitle}}</div>
+  <div class="hero">
+    <div class="hero-cell"><div class="hero-lbl">{{uber_1_title}}</div><div class="hero-val">{{uber_1_desc}}</div></div>
+    <div class="hero-cell"><div class="hero-lbl">{{uber_2_title}}</div><div class="hero-val">{{uber_2_desc}}</div></div>
+    <div class="hero-cell"><div class="hero-lbl">{{uber_3_title}}</div><div class="hero-val">{{uber_3_desc}}</div></div>
   </div>
-  <div class="pip-row-wrap">
-    <div class="pip-half">
-      <div class="pip-half-lbl">{{pip_1_title}}</div>
-      <div class="pip-cols">
-        <div class="pip-col"><div class="pip-col-name">{{pip_1_1}}</div><div class="pip-2x5"><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div></div></div>
-        <div class="pip-col"><div class="pip-col-name">{{pip_1_2}}</div><div class="pip-2x5"><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div></div></div>
-        <div class="pip-col"><div class="pip-col-name">{{pip_1_3}}</div><div class="pip-2x5"><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div><div class="p la"></div></div></div>
+
+  <div class="pip-band">
+    <div class="pip-band-header">
+      <div class="sec-label">{{section_001_label}}</div>
+      <div class="pip-band-subtitle">{{pip_band_subtitle}}</div>
+    </div>
+    <div class="pip-row-wrap">
+      {{pip_band}}
+    </div>
+    <div class="ats">{{ats_bloc_1}}<br>{{ats_bloc_2}}</div>
+  </div>
+
+  <div class="projects">
+    <div class="proj-label">{{proj_label_002}}</div>
+    <div class="proj-row">
+      <div class="proj-cell">
+        <div class="proj-name">{{proj_redezeit_name}}</div>
+        <div class="proj-flow">{{proj_redezeit_flow}}</div>
+        <div class="proj-claim">{{proj_redezeit_claim}}</div>
+      </div>
+      <div class="proj-cell">
+        <div class="proj-name">{{proj_playstore_name}}</div>
+        <div class="proj-flow">{{proj_playstore_flow}}</div>
+        <div class="proj-claim">{{proj_playstore_claim}}</div>
+      </div>
+      <div class="proj-cell">
+        <div class="proj-name">{{proj_census_name}}</div>
+        <div class="proj-flow">{{proj_census_flow}}</div>
+        <div class="proj-claim">{{proj_census_claim}}</div>
+        <div class="proj-status">{{proj_census_status}}</div>
       </div>
     </div>
-    <div class="pip-half-sep"></div>
-    <div class="pip-half">
-      <div class="pip-half-lbl">{{pip_2_title}}</div>
-      <div class="pip-cols">
-        <div class="pip-col"><div class="pip-col-name">{{pip_2_1}}</div><div class="pip-2x5"><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p"></div><div class="p"></div></div></div>
-        <div class="pip-col"><div class="pip-col-name">{{pip_2_2}}</div><div class="pip-2x5"><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div></div></div>
-        <div class="pip-col"><div class="pip-col-name">{{pip_2_3}}</div><div class="pip-2x5"><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p cr"></div><div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div></div></div>
-      </div>
-    </div>
-    <div class="pip-half-sep"></div>
-    <div class="pip-half">
-      <div class="pip-half-lbl">{{pip_3_title}}</div>
-      <div class="pip-cols">
-        <div class="pip-col"><div class="pip-col-name">{{pip_3_1}}</div><div class="pip-2x5"><div class="p fo"></div><div class="p fo"></div><div class="p fo"></div><div class="p fo"></div><div class="p fo"></div><div class="p fo"></div><div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div></div></div>
-        <div class="pip-col"><div class="pip-col-name">{{pip_3_2}}</div><div class="pip-2x5"><div class="p fo"></div><div class="p fo"></div><div class="p fo"></div><div class="p fo"></div><div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div></div></div>
-        <div class="pip-col"><div class="pip-col-name">{{pip_3_3}}</div><div class="pip-2x5"><div class="p fo"></div><div class="p fo"></div><div class="p fo"></div><div class="p fo"></div><div class="p fo"></div><div class="p fo"></div><div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div></div></div>
-      </div>
-    </div>
-    <div class="pip-half-sep"></div>
-    <div class="pip-half">
-      <div class="pip-half-lbl">{{pip_4_title}}</div>
-      <div class="pip-cols">
-        <div class="pip-col"><div class="pip-col-name">{{pip_4_1}}</div><div class="pip-2x5"><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p"></div><div class="p"></div><div class="p"></div></div></div>
-        <div class="pip-col"><div class="pip-col-name">{{pip_4_2}}</div><div class="pip-2x5"><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div></div></div>
-        <div class="pip-col"><div class="pip-col-name">{{pip_4_3}}</div><div class="pip-2x5"><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p go"></div><div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div></div></div>
-      </div>
-    </div>
+    {{matrix_5}}
   </div>
 
-  <!-- ATS block: split into two short lines so neither wraps -->
-  <div class="ats-block">
-    {{ats_bloc_1}}<br>
-    {{ats_bloc_2}}
-  </div>
-</div>
-
-<!-- // 002 Kompetenz-Profile — radars (inline SVG) with FIXED label alignment -->
-<div class="radar-band">
-  <div class="radar-col">
-    <div class="sec-label" style="text-align:left;">{{section_002_label}}</div>
-    <div class="radar-col-lbl" style="margin-top:3px;">{{radar_1_title}}</div>
-    <svg class="radar-svg" viewBox="0 0 230 168" xmlns="http://www.w3.org/2000/svg">
-      <!-- Grid (3 concentric layers) -->
-      <polygon class="grid-poly" points="115,38 164.4,73.9 145.6,131.1 84.4,131.1 65.6,73.9"/>
-      <polygon class="grid-poly" points="115,56.2 147.1,79.5 134.9,116.7 95.1,116.7 82.9,79.5"/>
-      <polygon class="grid-poly" points="115,74.4 129.8,85.2 124.2,102.3 105.8,102.3 100.2,85.2"/>
-      <!-- Axis lines -->
-      <line class="axis-line" x1="115" y1="90" x2="115" y2="38"/>
-      <line class="axis-line" x1="115" y1="90" x2="164.4" y2="73.9"/>
-      <line class="axis-line" x1="115" y1="90" x2="145.6" y2="131.1"/>
-      <line class="axis-line" x1="115" y1="90" x2="84.4" y2="131.1"/>
-      <line class="axis-line" x1="115" y1="90" x2="65.6" y2="73.9"/>
-      <!-- Data shape -->
-      <polygon class="radar-shape" fill="rgba(45,80,22,0.14)" stroke="#2D5016" points="115,42.56 159.93,77.62 136.16,127.86 93.06,121.08 81.29,78.65"/>
-      <circle class="radar-dot" cx="115" cy="42.56" fill="#2D5016"/>
-      <circle class="radar-dot" cx="159.93" cy="77.62" fill="#2D5016"/>
-      <circle class="radar-dot" cx="136.16" cy="127.86" fill="#2D5016"/>
-      <circle class="radar-dot" cx="93.06" cy="121.08" fill="#2D5016"/>
-      <circle class="radar-dot" cx="81.29" cy="78.65" fill="#2D5016"/>
-      <!-- Labels -->
-      <text class="radar-label top" x="115" y="18">{{radar_1_axis_1}}</text>
-      <text class="radar-label top-right" x="172" y="72">{{radar_1_axis_2}}</text>
-      <text class="radar-label bottom-right" x="155" y="148">{{radar_1_axis_3}}</text>
-      <text class="radar-label bottom-left" x="75" y="148">{{radar_1_axis_4}}</text>
-      <text class="radar-label top-left" x="58" y="72">{{radar_1_axis_5}}</text>
-    </svg>
-  </div>
-  <div class="radar-band-sep"></div>
-  <div class="radar-col">
-    <div class="sec-label" style="text-align:left;visibility:hidden;">{{section_002_label}}</div>
-    <div class="radar-col-lbl" style="margin-top:3px;">{{radar_2_title}}</div>
-    <svg class="radar-svg" viewBox="0 0 230 168" xmlns="http://www.w3.org/2000/svg">
-      <!-- Grid (3 concentric layers) -->
-      <polygon class="grid-poly" points="115,44 156.9,67.5 156.9,118.5 115,142 73.1,118.5 73.1,67.5"/>
-      <polygon class="grid-poly" points="115,60.1 142.2,75.4 142.2,108.5 115,123.8 87.8,108.5 87.8,75.4"/>
-      <polygon class="grid-poly" points="115,76.2 127.6,83.3 127.6,98.6 115,105.6 102.4,98.6 102.4,83.3"/>
-      <!-- Axis lines -->
-      <line class="axis-line" x1="115" y1="90" x2="115" y2="44"/>
-      <line class="axis-line" x1="115" y1="90" x2="156.9" y2="67.5"/>
-      <line class="axis-line" x1="115" y1="90" x2="156.9" y2="118.5"/>
-      <line class="axis-line" x1="115" y1="90" x2="115" y2="142"/>
-      <line class="axis-line" x1="115" y1="90" x2="73.1" y2="118.5"/>
-      <line class="axis-line" x1="115" y1="90" x2="73.1" y2="67.5"/>
-      <!-- Data shape -->
-      <polygon class="radar-shape" fill="rgba(125,26,26,0.11)" stroke="#7D1A1A" points="115,47.64 152.49,69.32 149.09,116.07 115,133.96 77.7,113.23 80.11,72.37"/>
-      <circle class="radar-dot" cx="115" cy="47.64" fill="#7D1A1A"/>
-      <circle class="radar-dot" cx="152.49" cy="69.32" fill="#7D1A1A"/>
-      <circle class="radar-dot" cx="149.09" cy="116.07" fill="#7D1A1A"/>
-      <circle class="radar-dot" cx="115" cy="133.96" fill="#7D1A1A"/>
-      <circle class="radar-dot" cx="77.7" cy="113.23" fill="#7D1A1A"/>
-      <circle class="radar-dot" cx="80.11" cy="72.37" fill="#7D1A1A"/>
-      <!-- Labels -->
-      <text class="radar-label top" x="115" y="26">{{radar_2_axis_1}}</text>
-      <text class="radar-label top-right" x="168" y="62">{{radar_2_axis_2}}</text>
-      <text class="radar-label bottom-right" x="168" y="128">{{radar_2_axis_3}}</text>
-      <text class="radar-label bottom" x="115" y="158">{{radar_2_axis_4}}</text>
-      <text class="radar-label bottom-left" x="62" y="128">{{radar_2_axis_5}}</text>
-      <text class="radar-label top-left" x="62" y="62">{{radar_2_axis_6}}</text>
-    </svg>
-  </div>
-  <div class="radar-band-sep"></div>
-  <div class="radar-col">
-    <div class="sec-label" style="text-align:left;visibility:hidden;">{{section_002_label}}</div>
-    <div class="radar-col-lbl" style="margin-top:3px;">{{radar_3_title}}</div>
-    <svg class="radar-svg" viewBox="0 0 230 168" xmlns="http://www.w3.org/2000/svg">
-      <!-- Grid (3 concentric layers) -->
-      <polygon class="grid-poly" points="115,38 164.4,73.9 145.6,131.1 84.4,131.1 65.6,73.9"/>
-      <polygon class="grid-poly" points="115,56.2 147.1,79.5 134.9,116.7 95.1,116.7 82.9,79.5"/>
-      <polygon class="grid-poly" points="115,74.4 129.8,85.2 124.2,102.3 105.8,102.3 100.2,85.2"/>
-      <!-- Axis lines -->
-      <line class="axis-line" x1="115" y1="90" x2="115" y2="38"/>
-      <line class="axis-line" x1="115" y1="90" x2="164.4" y2="73.9"/>
-      <line class="axis-line" x1="115" y1="90" x2="145.6" y2="131.1"/>
-      <line class="axis-line" x1="115" y1="90" x2="84.4" y2="131.1"/>
-      <line class="axis-line" x1="115" y1="90" x2="65.6" y2="73.9"/>
-      <!-- Data shape -->
-      <polygon class="radar-shape" fill="rgba(184,146,42,0.13)" stroke="#B8922A" points="115,47.4 151.92,80.12 131.2,124.08 88.8,124.08 78.08,80.12"/>
-      <circle class="radar-dot" cx="115" cy="47.4" fill="#B8922A"/>
-      <circle class="radar-dot" cx="151.92" cy="80.12" fill="#B8922A"/>
-      <circle class="radar-dot" cx="131.2" cy="124.08" fill="#B8922A"/>
-      <circle class="radar-dot" cx="88.8" cy="124.08" fill="#B8922A"/>
-      <circle class="radar-dot" cx="78.08" cy="80.12" fill="#B8922A"/>
-      <!-- Labels -->
-      <text class="radar-label top" x="115" y="18">{{radar_3_axis_1}}</text>
-      <text class="radar-label top-right" x="172" y="72">{{radar_3_axis_2}}</text>
-      <text class="radar-label bottom-right" x="155" y="148">{{radar_3_axis_3}}</text>
-      <text class="radar-label bottom-left" x="75" y="148">{{radar_3_axis_4}}</text>
-      <text class="radar-label top-left" x="58" y="72">{{radar_3_axis_5}}</text>
-    </svg>
-  </div>
-</div>
-
-<!-- // 003 + // 004 bottom columns -->
-<div class="bottom-cols">
-  <div class="bottom-left">
-    <div class="sec-label">{{section_003_label}}</div>
-    <div class="sec-title">{{section_003_title}}</div>
-      <div class="donut-spacer">
-        <div class="donut-section">
-          <div class="donut-wrap">
-            <div class="donut-ring"></div>
-            <div class="donut-center"><div class="donut-center-num">10+</div><div class="donut-center-lbl">{{donut_text}}</div></div>
-          </div>
-          <div class="icon-grid">
-            <div class="icon-row">
-              <div class="icon-box hospo"><svg viewBox="0 0 24 24"><path d="M20 3H4l8 9.46V19H8v2h8v-2h-4v-6.54L20 3zm-4.27 2L12 9.98 8.27 5h7.46z"/></svg></div>
-              <div class="icon-info"><div class="icon-domain">{{donut_legend_1_title}}</div><div class="icon-sub">{{donut_legend_1_sub}}</div></div>
-              <div class="icon-pct hospo">{{donut_seg_1_pct}}%</div>
-            </div>
-            <div class="icon-row">
-              <div class="icon-box data"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H7v-2h5v2zm5-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
-              <div class="icon-info"><div class="icon-domain">{{donut_legend_2_title}}</div><div class="icon-sub">{{donut_legend_2_sub}}</div></div>
-              <div class="icon-pct data">{{donut_seg_2_pct}}%</div>
-            </div>
-            <div class="icon-row">
-              <div class="icon-box lang"><svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg></div>
-              <div class="icon-info"><div class="icon-domain">{{donut_legend_3_title}}</div><div class="icon-sub">{{donut_legend_3_sub}}</div></div>
-              <div class="icon-pct lang">{{donut_seg_3_pct}}%</div>
-            </div>
-          </div>
-        </div>
-      </div>
-  </div>
-  <div class="bottom-right">
+  <div class="edu">
     <div class="sec-label">{{section_004_label}}</div>
-    <div class="sec-title">{{section_004_title}}</div>
-    <div class="edu-list">
-      <div class="edu-item fo"><div class="edu-name">{{edu_1_name}}</div><div class="edu-meta cr">{{edu_1_meta}}</div><div class="edu-desc">{{edu_1_desc}}</div></div>
-      <div class="edu-item go"><div class="edu-name">{{edu_2_name}}</div><div class="edu-meta go">{{edu_2_meta}}</div><div class="edu-desc">{{edu_2_desc}}</div></div>
-      <div class="edu-item gr"><div class="edu-name">{{edu_3_name}}</div><div class="edu-meta gr">{{edu_3_meta}}</div></div>
-      <div class="edu-item gr"><div class="edu-name">{{edu_4_name}}</div><div class="edu-meta gr">{{edu_4_meta}}</div></div>
+    <div class="edu-grid">
+      <div class="edu-item fo"><div class="edu-name">{{edu_1_name}}</div><div class="edu-meta">{{edu_1_meta}}</div></div>
+      <div class="edu-item go"><div class="edu-name">{{edu_2_name}}</div><div class="edu-meta">{{edu_2_meta}}</div></div>
+      <div class="edu-item gr"><div class="edu-name">{{edu_3_name}}</div><div class="edu-meta">{{edu_3_meta}}</div></div>
+      <div class="edu-item gr"><div class="edu-name">{{edu_4_name}}</div><div class="edu-meta">{{edu_4_meta}}</div></div>
     </div>
   </div>
-</div>
 
-<!-- // 005 Karriere-Timeline — LOLLIPOP DESIGN — expanded to 2026 -->
-<div class="timeline-strip">
-  <div class="timeline-header">
-    <div class="sec-label">{{section_005_label}}</div>
-    <div class="tl-legend">
-      <div class="tl-legend-item"><div class="tl-legend-dot" style="background:#B8922A"></div>{{timeline_legend_1}}</div>
-      <div class="tl-legend-item"><div class="tl-legend-dot" style="background:#7D1A1A"></div>{{timeline_legend_2}}</div>
-      <div class="tl-legend-item"><div class="tl-legend-dot" style="background:#2D5016"></div>{{timeline_legend_3}}</div>
+  <div class="timeline">
+    <div class="timeline-header">
+      <div class="sec-label">{{section_005_label}}</div>
+      <div class="tl-legend">
+        <div class="tl-legend-item"><div class="tl-legend-dot" style="background:#B8922A"></div>{{timeline_legend_1}}</div>
+        <div class="tl-legend-item"><div class="tl-legend-dot" style="background:#7D1A1A"></div>{{timeline_legend_2}}</div>
+        <div class="tl-legend-item"><div class="tl-legend-dot" style="background:#2D5016"></div>{{timeline_legend_3}}</div>
+      </div>
+    </div>
+    <div class="timeline-chart">
+      {{timeline_chart}}
     </div>
   </div>
-  <div class="timeline-chart">
-    <div class="timeline-axis"></div>
-    <!-- Year markers and ticks — strictly synced to 48px gap (4px/month) -->
-    <div class="timeline-tick" style="left:24px;"></div><div class="timeline-year" style="left:24px;">2013</div>
-    <div class="timeline-tick" style="left:72px;"></div><div class="timeline-year" style="left:72px;">2014</div>
-    <div class="timeline-tick" style="left:120px;"></div><div class="timeline-year" style="left:120px;">2015</div>
-    <div class="timeline-tick" style="left:168px;"></div><div class="timeline-year" style="left:168px;">2016</div>
-    <div class="timeline-tick" style="left:216px;"></div><div class="timeline-year" style="left:216px;">2017</div>
-    <div class="timeline-tick" style="left:264px;"></div><div class="timeline-year" style="left:264px;">2018</div>
-    <div class="timeline-tick" style="left:312px;"></div><div class="timeline-year" style="left:312px;">2019</div>
-    <div class="timeline-tick" style="left:360px;"></div><div class="timeline-year" style="left:360px;">2020</div>
-    <div class="timeline-tick" style="left:408px;"></div><div class="timeline-year" style="left:408px;">2021</div>
-    <div class="timeline-tick" style="left:456px;"></div><div class="timeline-year" style="left:456px;">2022</div>
-    <div class="timeline-tick" style="left:504px;"></div><div class="timeline-year" style="left:504px;">2023</div>
-    <div class="timeline-tick" style="left:552px;"></div><div class="timeline-year" style="left:552px;">2024</div>
-    <div class="timeline-tick" style="left:600px;"></div><div class="timeline-year" style="left:600px;">2025</div>
-    <div class="timeline-tick" style="left:648px;"></div><div class="timeline-year" style="left:648px;">2026</div>
-    <div class="timeline-tick" style="left:696px;"></div><div class="timeline-year" style="left:696px;">2027</div>
-    <!-- Month markers: 1px line every 4px -->
-    <div style="position:absolute;left:24px;right:24px;top:50%;height:1px;width:calc(100% - 48px);background:repeating-linear-gradient(90deg, var(--light-gray) 0px, var(--light-gray) 1px, transparent 1px, transparent 4px);pointer-events:none;z-index:1;transform:translateY(-50%);"></div>
 
-    <div class="timeline-role top" style="left:44px;color:#B8922A;">
-      <div class="tl-labels"><div class="tl-label-name" style="color:#B8922A;">{{timeline_role_1_name}}</div><div class="tl-label-sub">{{timeline_role_1_sub}}</div></div>
-      <div class="tl-bar" style="width:72px;background:#B8922A;"></div>
-      <div class="tl-dot" style="background:#B8922A;"></div>
-      <div class="tl-stem" style="height:45px;background:#B8922A;"></div>
-    </div>
-
-    <!-- Santa María — Jul 2015→May 2016, bottom, 11mo -->
-    <div class="timeline-role bottom" style="left:144px;color:#7D1A1A;">
-      <div class="tl-stem" style="height:45px;background:#7D1A1A;"></div>
-      <div class="tl-dot" style="background:#7D1A1A;"></div>
-      <div class="tl-bar" style="width:40px;background:#7D1A1A;"></div>
-      <div class="tl-labels"><div class="tl-label-name" style="color:#7D1A1A;">{{timeline_role_2_name}}</div><div class="tl-label-sub">{{timeline_role_2_sub}}</div></div>
-    </div>
-
-    <!-- The Butcher — Jun 2016→Nov 2017, top, 17.5mo -->
-    <div class="timeline-role top" style="left:188px;color:#7D1A1A;">
-      <div class="tl-labels"><div class="tl-label-name" style="color:#7D1A1A;">{{timeline_role_3_name}}</div><div class="tl-label-sub">{{timeline_role_3_sub}}</div></div>
-      <div class="tl-bar" style="width:68px;background:#7D1A1A;"></div>
-      <div class="tl-dot" style="background:#7D1A1A;"></div>
-      <div class="tl-stem" style="height:45px;background:#7D1A1A;"></div>
-    </div>
-
-    <!-- Hefner Bar — Jul 2017→Feb 2018, bottom, 8mo (concurrent with Butcher) -->
-    <div class="timeline-role bottom" style="left:240px;color:#7D1A1A;">
-      <div class="tl-stem" style="height:45px;background:#7D1A1A;"></div>
-      <div class="tl-dot" style="background:#7D1A1A;"></div>
-      <div class="tl-bar" style="width:28px;background:#7D1A1A;"></div>
-      <div class="tl-labels"><div class="tl-label-name" style="color:#7D1A1A;">{{timeline_role_4_name}}</div><div class="tl-label-sub">{{timeline_role_4_sub}}</div></div>
-    </div>
-
-    <!-- Monkey Bar — Mar 2018→Aug 2019, top, 17.5mo -->
-    <div class="timeline-role top" style="left:272px;color:#7D1A1A;">
-      <div class="tl-labels"><div class="tl-label-name" style="color:#7D1A1A;">{{timeline_role_5_name}}</div><div class="tl-label-sub">{{timeline_role_5_sub}}</div></div>
-      <div class="tl-bar" style="width:68px;background:#7D1A1A;"></div>
-      <div class="tl-dot" style="background:#7D1A1A;"></div>
-      <div class="tl-stem" style="height:45px;background:#7D1A1A;"></div>
-    </div>
-
-    <!-- FREA — Aug 2019→Dec 2019, bottom, 4.5mo -->
-    <div class="timeline-role bottom" style="left:340px;color:#7D1A1A;">
-      <div class="tl-stem" style="height:45px;background:#7D1A1A;"></div>
-      <div class="tl-dot" style="background:#7D1A1A;"></div>
-      <div class="tl-bar" style="width:16px;background:#7D1A1A;"></div>
-      <div class="tl-labels"><div class="tl-label-name" style="color:#7D1A1A;">{{timeline_role_6_name}}</div><div class="tl-label-sub">{{timeline_role_6_sub}}</div></div>
-    </div>
-
-    <!-- Kink Bar — Feb 2020→Jul 2023, TOP, 42mo -->
-    <div class="timeline-role top" style="left:364px;color:#7D1A1A;">
-      <div class="tl-labels"><div class="tl-label-name" style="color:#7D1A1A;">{{timeline_role_7_name}}</div><div class="tl-label-sub">{{timeline_role_7_sub}}</div></div>
-      <div class="tl-bar" style="width:164px;background:#7D1A1A;"></div>
-      <div class="tl-dot" style="background:#7D1A1A;"></div>
-      <div class="tl-stem" style="height:45px;background:#7D1A1A;"></div>
-    </div>
-
-    <!-- AI & Data Learning — Jan 2025→May 2026, TOP -->
-    <div class="timeline-role top" style="left:600px;color:#2D5016;">
-      <div class="tl-labels"><div class="tl-label-name" style="color:#2D5016;">AI & Data Learning</div><div class="tl-label-sub">Courses & AI Projects</div></div>
-      <div class="tl-bar" style="width:64px;background:#2D5016;"></div>
-      <div class="tl-dot" style="background:#2D5016;"></div>
-      <div class="tl-stem" style="height:45px;background:#2D5016;"></div>
-    </div>
-
-    <!-- DataCraft — Sep 2024→Aug 2025, BOTTOM -->
-    <div class="timeline-role bottom" style="left:584px;color:#2D5016;">
-      <div class="tl-stem" style="height:45px;background:#2D5016;"></div>
-      <div class="tl-dot" style="background:#2D5016;"></div>
-      <div class="tl-bar" style="width:44px;background:#2D5016;"></div>
-      <div class="tl-labels"><div class="tl-label-name" style="color:#2D5016;">{{timeline_role_8_name}}</div><div class="tl-label-sub">{{timeline_role_8_sub}}</div></div>
-    </div>
+  <div class="footer">
+    <div class="footer-quote">&bdquo;{{bottom_quote}}&ldquo;</div>
+    <a class="footer-link" href="https://github.com/B-Pingarron">github.com/B-Pingarron</a>
   </div>
 </div>
-
-<div class="bottom-bar">
-  <div class="bottom-quote">"Ich übersetze komplexe Daten in handlungsrelevante Erkenntnisse."</div>
-  <div class="bottom-mono"><a href="https://github.com/B-Pingarron" target="_blank" style="color:inherit;text-decoration:none;">github.com/B-Pingarron</a></div>
-</div>
-</div>
-
 
 </body>
 </html>

@@ -1,0 +1,625 @@
+{
+  "_comment": "Single source of truth for the CV dashboard. Facts and numbers only — no prose. All user-facing text lives in translations/{de,en,es}.json under the keys referenced here. The generator derives months and geometry from start/end; never store a duration twice.",
+  "_version": "1.0.0",
+  "_updated": "2026-11-30",
+  "identity": {
+    "first_name": "Bernardo",
+    "last_name": "Pingarrón",
+    "city": "Berlin",
+    "country": "DE",
+    "email": "b.pingarron.c@gmail.com",
+    "phone": "+49 176 84 18 27 55",
+    "github_handle": "B-Pingarron",
+    "github_url": "https://github.com/B-Pingarron",
+    "site_repo": "B-Pingarron-Lebenslauf"
+  },
+  "positioning": {
+    "phrase_key": "kurzprofil_phrase",
+    "years_employment": 10.1,
+    "years_note": "06/2013 (Casa Negra, London) to 07/2023 (Kink, Berlin) = 10 years 1 month"
+  },
+  "kpi": [
+    {
+      "id": "kpi_years",
+      "value": 10,
+      "unit": "+",
+      "label_key": "kpi_1_title",
+      "sub_key": "kpi_1_sub"
+    },
+    {
+      "id": "kpi_awards",
+      "value": 2,
+      "unit": "×",
+      "label_key": "kpi_2_title",
+      "sub_key": "kpi_2_sub"
+    },
+    {
+      "id": "kpi_langs",
+      "value": 3,
+      "unit": "",
+      "label_key": "kpi_3_title",
+      "sub_key": "kpi_3_sub"
+    },
+    {
+      "id": "kpi_stations",
+      "value": 7,
+      "unit": "",
+      "label_key": "kpi_4_title",
+      "sub_key": "kpi_4_sub",
+      "note": "Seven employment stations, all in two cities. Was '6+' with Madrid in the subtitle, but the timeline has zero Madrid roles."
+    }
+  ],
+  "early_work": [
+    {
+      "id": "futsal_coach",
+      "city": "Madrid",
+      "period": "Bachillerato / Studienbeginn, bis 2013",
+      "role": "Futsaltrainer für Kinder (8–12)",
+      "why_it_stays": "Teaching is the hardest version of explaining to a non-expert audience — the same skill an analyst needs when presenting a finding to someone who does not know what a join is.",
+      "timeline": false
+    },
+    {
+      "id": "lifeguard",
+      "city": "Madrid",
+      "period": "Sommersaison, bis 2013",
+      "role": "Rettungsschwimmer (Freibad)",
+      "why_it_stays": "Responsibility and protocol under low-stimulus conditions. Kept for completeness, not for emphasis.",
+      "timeline": false
+    }
+  ],
+  "roles": [
+    {
+      "id": "casa_negra",
+      "label_key": "role_casa_negra",
+      "title_key": "role_casa_negra_title",
+      "city": "London",
+      "start": "2013-06",
+      "end": "2014-12",
+      "row": 0,
+      "color": "gold",
+      "source": "Classic resume + dead dashboard copy. Restored: the canonical timeline omitted it, which is what makes the ten years ten.",
+      "tl": 1,
+      "domain": "gastronomy"
+    },
+    {
+      "id": "santa_maria",
+      "label_key": "role_santa_maria",
+      "title_key": "role_santa_maria_title",
+      "city": "Berlin",
+      "start": "2015-07",
+      "end": "2016-05",
+      "row": 1,
+      "color": "crimson",
+      "source": "canonical timeline",
+      "tl": 2,
+      "domain": "gastronomy"
+    },
+    {
+      "id": "the_butcher",
+      "label_key": "role_the_butcher",
+      "title_key": "role_the_butcher_title",
+      "city": "Berlin",
+      "start": "2016-06",
+      "end": "2017-11",
+      "row": 0,
+      "color": "crimson",
+      "source": "canonical timeline",
+      "tl": 3,
+      "domain": "gastronomy"
+    },
+    {
+      "id": "hefner",
+      "label_key": "role_hefner",
+      "title_key": "role_hefner_title",
+      "city": "Berlin",
+      "start": "2017-07",
+      "end": "2018-02",
+      "row": 1,
+      "color": "crimson",
+      "concurrent_with": "the_butcher",
+      "source": "canonical timeline",
+      "tl": 4,
+      "domain": "gastronomy"
+    },
+    {
+      "id": "monkey_bar",
+      "label_key": "role_monkey_bar",
+      "title_key": "role_monkey_bar_title",
+      "city": "Berlin",
+      "start": "2018-03",
+      "end": "2019-08",
+      "row": 0,
+      "color": "crimson",
+      "source": "canonical timeline (month precision). Classic and the dead copy say 2017-2019 — superseded.",
+      "tl": 5,
+      "domain": "gastronomy"
+    },
+    {
+      "id": "frea",
+      "label_key": "role_frea",
+      "title_key": "role_frea_title",
+      "city": "Berlin",
+      "start": "2019-08",
+      "end": "2019-12",
+      "row": 1,
+      "color": "crimson",
+      "source": "canonical timeline",
+      "tl": 6,
+      "domain": "gastronomy"
+    },
+    {
+      "id": "kink",
+      "label_key": "role_kink",
+      "title_key": "role_kink_title",
+      "city": "Berlin",
+      "start": "2020-02",
+      "end": "2023-07",
+      "row": 0,
+      "color": "crimson",
+      "source": "canonical timeline. Senior Barkeeper — not a leadership title; leadership was 2015-2019.",
+      "tl": 7,
+      "domain": "gastronomy"
+    },
+    {
+      "id": "volunteer",
+      "label_key": "role_volunteer",
+      "title_key": "role_volunteer_title",
+      "city": "Berlin",
+      "start": "2023-08",
+      "end": null,
+      "row": 1,
+      "color": "gold",
+      "ongoing": true,
+      "source": "Owner, 2026-11-30. Occasional, unpaid, friends and charity events.",
+      "timeline": false,
+      "domain": "gastronomy"
+    },
+    {
+      "id": "datacraft",
+      "label_key": "role_datacraft",
+      "title_key": "role_datacraft_title",
+      "city": "Remote / München",
+      "start": "2024-09",
+      "end": "2025-08",
+      "row": 1,
+      "color": "forest",
+      "source": "canonical timeline",
+      "tl": 8,
+      "domain": "data"
+    },
+    {
+      "id": "ai_data",
+      "label_key": "role_ai_data",
+      "title_key": "role_ai_data_title",
+      "city": "Berlin",
+      "start": "2025-01",
+      "end": "2026-05",
+      "row": 0,
+      "color": "forest",
+      "active": true,
+      "source": "canonical timeline — the third arc. Already present in the deployed template.",
+      "tl": 9,
+      "domain": "data"
+    }
+  ],
+  "awards": [
+    {
+      "id": "mixology_2023",
+      "year": 2023,
+      "role_id": "kink",
+      "title_key": "award_1_name",
+      "sub_key": "award_1_sub"
+    }
+  ],
+  "education": [
+    {
+      "id": "smart_future_campus",
+      "year_from": 2024,
+      "year_to": 2025,
+      "name_key": "edu_1_name",
+      "meta_key": "edu_1_meta",
+      "desc_key": "edu_1_desc",
+      "completed": true
+    },
+    {
+      "id": "datacamp",
+      "year_from": null,
+      "year_to": null,
+      "ongoing": true,
+      "name_key": "edu_2_name",
+      "meta_key": "edu_2_meta",
+      "desc_key": "edu_2_desc"
+    },
+    {
+      "id": "complutense",
+      "year_from": 2009,
+      "year_to": 2013,
+      "name_key": "edu_3_name",
+      "meta_key": "edu_3_meta",
+      "desc_key": "edu_3_desc",
+      "completed": false
+    },
+    {
+      "id": "bachillerato",
+      "year_from": null,
+      "year_to": 2008,
+      "name_key": "edu_4_name",
+      "meta_key": "edu_4_meta",
+      "desc_key": "edu_4_desc",
+      "completed": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "redezeit",
+      "rank": 1,
+      "name_key": "proj_redezeit_name",
+      "meta_key": "proj_redezeit_meta",
+      "claim_keys": [
+        "proj_redezeit_claim_1",
+        "proj_redezeit_claim_2",
+        "proj_redezeit_claim_3"
+      ],
+      "stack": [
+        "Python",
+        "Selenium",
+        "Ollama",
+        "Supabase",
+        "Power BI"
+      ],
+      "url": null,
+      "public_blocker": "Contains third-party customer data. Anonymise before publishing.",
+      "evidence": "02_DataCraft/Portfolio/Redezeit-Analyse/src/analytix/redezeit_analytix/ — Datenüberblick.ipynb, TiefereAnayse.ipynb, StudieRedezeitAnalytics.docx, src/powerpoint/*.pptx. Public MIT repo: AmerorasWorks/Redezeit-Analyse",
+      "pipeline": [
+        {
+          "stage": "quelle",
+          "tool": "Looker Studio"
+        },
+        {
+          "stage": "erhebung",
+          "tool": "Selenium"
+        },
+        {
+          "stage": "modell",
+          "tool": "KMeans/PCA"
+        },
+        {
+          "stage": "speicher",
+          "tool": "PostgreSQL"
+        },
+        {
+          "stage": "darstellung",
+          "tool": "Power BI"
+        }
+      ],
+      "may_not_claim": "No LLM, no Ollama, no OCR usage in code. easyocr is declared in requirements.txt and never imported. Extraction is Selenium + BeautifulSoup."
+    },
+    {
+      "id": "play_store",
+      "rank": 2,
+      "name_key": "proj_playstore_name",
+      "meta_key": "proj_playstore_meta",
+      "claim_keys": [
+        "proj_playstore_claim_1",
+        "proj_playstore_claim_2"
+      ],
+      "stack": [
+        "Python",
+        "Streamlit"
+      ],
+      "url": null,
+      "status": "Needs revamp — untouched since the course.",
+      "pipeline": [
+        {
+          "stage": "quelle",
+          "tool": "API"
+        },
+        {
+          "stage": "erhebung",
+          "tool": "pandas"
+        },
+        {
+          "stage": "modell",
+          "tool": null
+        },
+        {
+          "stage": "speicher",
+          "tool": null
+        },
+        {
+          "stage": "darstellung",
+          "tool": "Streamlit"
+        }
+      ]
+    },
+    {
+      "id": "census",
+      "rank": 3,
+      "name_key": "proj_census_name",
+      "meta_key": "proj_census_meta",
+      "claim_keys": [
+        "proj_census_claim_1",
+        "proj_census_claim_2",
+        "proj_census_claim_3"
+      ],
+      "stack": [
+        "React/TypeScript",
+        "Supabase",
+        "Jupyter"
+      ],
+      "url": "https://b-pingarron.github.io/Cocktail-Census",
+      "url_verified": false,
+      "may_not_claim": "Analysis or findings. No analysis exists yet.",
+      "evidence": "01_BarNerd/apps/census/Data/garnish_cleaning.ipynb, 01_BarNerd/Data/ lesson sequence 01-06, garnish taxonomy",
+      "pipeline": [
+        {
+          "stage": "quelle",
+          "tool": "API"
+        },
+        {
+          "stage": "erhebung",
+          "tool": "Jupyter"
+        },
+        {
+          "stage": "modell",
+          "tool": null
+        },
+        {
+          "stage": "speicher",
+          "tool": "Supabase"
+        },
+        {
+          "stage": "darstellung",
+          "tool": "Web-App"
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "scale": "0-10, relative to junior data analyst level",
+    "provenance": "Self-assessment, declared. Values ported from bernardo_resume_v2.ipynb (Downloads, recovered 2026-11-30), which documents them as deliberate 0-10 ratings relative to junior data analyst level. The notebook is the source; this file is now the home. Owner confirms or corrects.",
+    "groups": [
+      {
+        "id": "languages",
+        "label_key": "tool_group_languages",
+        "items": [
+          {
+            "id": "spanish",
+            "label_key": "tool_spanish",
+            "value": 10
+          },
+          {
+            "id": "english",
+            "label_key": "tool_english",
+            "value": 10
+          },
+          {
+            "id": "german",
+            "label_key": "tool_german",
+            "value": 7,
+            "conflict": "Conflicts with the stated B2 level. A reader of German will test this in the first sentence. Must be reconciled.",
+            "source": "notebook cell 6 says 4/5 dots (=8/10); owner overrides to 7. The template had it at 10 — a 5-to-10 scale conversion that filled every pip by mistake."
+          }
+        ],
+        "pip_class": "la"
+      },
+      {
+        "id": "vis_reporting",
+        "label_key": "tool_group_vis_reporting",
+        "items": [
+          {
+            "id": "excel",
+            "label_key": "tool_excel",
+            "value": 8,
+            "source": "notebook cell 9 rates \"Excel + Power Query\" as ONE competence at 8; the template forces a split. 8/6 is a conservative split — owner to confirm."
+          },
+          {
+            "id": "power_query",
+            "label_key": "tool_power_query",
+            "value": 6,
+            "source": "see excel"
+          },
+          {
+            "id": "power_bi",
+            "label_key": "tool_power_bi",
+            "value": 7,
+            "source": "notebook says 7; template had 6."
+          }
+        ],
+        "pip_class": "cr"
+      },
+      {
+        "id": "prog_analysis",
+        "label_key": "tool_group_prog_analysis",
+        "items": [
+          {
+            "id": "python",
+            "label_key": "tool_python",
+            "value": 6
+          },
+          {
+            "id": "sql",
+            "label_key": "tool_sql",
+            "value": 4
+          },
+          {
+            "id": "llm_prompt",
+            "label_key": "tool_llm_prompt",
+            "value": 6
+          }
+        ],
+        "pip_class": "fo"
+      },
+      {
+        "id": "deployment",
+        "label_key": "tool_group_deployment",
+        "items": [
+          {
+            "id": "github",
+            "label_key": "tool_github",
+            "value": 7
+          },
+          {
+            "id": "streamlit",
+            "label_key": "tool_streamlit",
+            "value": 5,
+            "source": "notebook says 5; template had 6."
+          },
+          {
+            "id": "git_cli",
+            "label_key": "tool_git_cli",
+            "value": 3,
+            "source": "notebook says 3; template had 6."
+          }
+        ],
+        "pip_class": "go"
+      }
+    ]
+  },
+  "numbers_provenance": {
+    "_comment": "Every number on the page must be classifiable as fact, derived, or declared. Anything that is none of the three does not ship.",
+    "fact": [
+      "KPI years, awards, languages",
+      "role start/end dates",
+      "education years",
+      "award year"
+    ],
+    "derived": {
+      "donut_months": {
+        "hospitality": 115,
+        "data_ai": 21,
+        "total": 136,
+        "note": "Union of role spans from this file. Hefner overlaps The Butcher and DataCraft overlaps AI&Data — count the union, never the sum. Replaces the previous 65/20/15, which was an LLM estimate and also a category error (languages is a competency, not a time domain)."
+      }
+    },
+    "declared": [
+      "tool pip values — self-assessment, sourced from the notebook, owner must confirm",
+      "all three radars — self-assessment on a stated 0-10 frame; the section label must say so"
+    ],
+    "removed": [
+      "nothing yet — the frame label replaces deletion. Variants decide what ships."
+    ]
+  },
+  "radars": [
+    {
+      "id": "soft_skills",
+      "label_key": "radar_soft_label",
+      "labels_key": "radar_soft_labels",
+      "keep": true,
+      "reason": "Kept. The values are a declared self-assessment with an explicit frame, not a measurement — that is what went wrong before, not the chart itself. Variant B drops beruflich and persoenlich to buy space for the projects block.",
+      "frame_label": "Selbsteinschätzung",
+      "values": [
+        [
+          "Problemlösung",
+          0.8
+        ],
+        [
+          "Teamführung",
+          0.8
+        ],
+        [
+          "Workflow-Optimierung",
+          0.8
+        ],
+        [
+          "Agilität",
+          1.0
+        ],
+        [
+          "Anpassungsfähigkeit",
+          1.0
+        ]
+      ],
+      "source": "notebook cell 12, 1-5 scale converted to 0.0-1.0"
+    },
+    {
+      "id": "beruflich",
+      "label_key": "radar_prof_label",
+      "labels_key": "radar_prof_labels",
+      "keep": true,
+      "reason": "Kept. The values are a declared self-assessment with an explicit frame, not a measurement — that is what went wrong before, not the chart itself. Variant B drops beruflich and persoenlich to buy space for the projects block.",
+      "frame_label": "Selbsteinschätzung",
+      "values": [
+        [
+          "Anpassungsfähigkeit",
+          0.87
+        ],
+        [
+          "Soziale Orientierung",
+          0.84
+        ],
+        [
+          "Unabhängigkeit",
+          0.8
+        ],
+        [
+          "Leistung & Einsatz",
+          0.92
+        ],
+        [
+          "Innovation",
+          0.82
+        ]
+      ],
+      "source": "notebook cell 15, 0.0-1.0"
+    },
+    {
+      "id": "persoenlich",
+      "label_key": "radar_pers_label",
+      "labels_key": "radar_pers_labels",
+      "keep": true,
+      "reason": "Kept. The values are a declared self-assessment with an explicit frame, not a measurement — that is what went wrong before, not the chart itself. Variant B drops beruflich and persoenlich to buy space for the projects block.",
+      "frame_label": "Selbsteinschätzung",
+      "values": [
+        [
+          "Empathie & Zusammenarbeit",
+          0.93
+        ],
+        [
+          "Lernbereitschaft & Neugier",
+          0.91
+        ],
+        [
+          "Kreative Vision",
+          0.86
+        ],
+        [
+          "Perspektive",
+          0.81
+        ],
+        [
+          "Strategisches Denken",
+          0.83
+        ],
+        [
+          "Emotionale Intelligenz",
+          0.89
+        ]
+      ],
+      "source": "notebook cell 15, 0.0-1.0"
+    }
+  ],
+  "languages": [
+    {
+      "id": "es",
+      "name_key": "tool_spanish",
+      "level": "native"
+    },
+    {
+      "id": "en",
+      "name_key": "tool_english",
+      "level": "C2"
+    },
+    {
+      "id": "de",
+      "name_key": "tool_german",
+      "level": "B2"
+    }
+  ],
+  "open_items": [
+    "Redezeit: number of records and period — required before the phrase has proof.",
+    "Play Store: one additional verifiable claim (a number or a decision).",
+    "Cocktail-Census URL not verified over HTTP.",
+    "Repos named in STATE.md / CLAUDE.md / RESUME_SPECS.md do not match the actual remote."
+  ]
+}

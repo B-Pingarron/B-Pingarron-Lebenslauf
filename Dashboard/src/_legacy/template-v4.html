@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>{{meta_title}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+@page{size:A4 portrait;margin:0;}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}body{margin:0;background:white;padding:0;gap:0;min-height:0;display:block;}.no-print{display:none;}.a4{width:210mm;height:296.6mm;max-height:296.6mm;margin:0;box-shadow:none;overflow:hidden;}}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#F4EFE4;--cream-mid:#EDE5D0;--cream-dark:#D9CEBC;
+  --forest:#2D5016;--forest-mid:#3D6B1F;--crimson:#7D1A1A;--gold:#B8922A;
+  --charcoal:#1A1A1A;--text-body:#2C2C2C;--text-sub:#4A4540;
+  --mid-gray:#6A6355;--light-gray:#9A9080;--pad:26px;
+}
+body{background:#B0A898;font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-items:center;padding:0 0 48px;gap:14px;min-height:100vh;}
+.print-hint{background:var(--forest);color:var(--cream);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.5px;padding:8px 20px;}
+.a4{width:794px;height:1123px;max-height:1123px;background:var(--cream);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 56px rgba(0,0,0,.32);}
+@media print{.a4{width:210mm;height:296.6mm;max-height:296.6mm;box-shadow:none;overflow:hidden;}}
+.accent-bar{height:5px;background:linear-gradient(90deg,var(--forest) 55%,var(--crimson) 100%);flex-shrink:0;}
+
+/* Header — no photo, full width */
+.header{display:grid;grid-template-columns:1fr;align-items:center;padding:12px var(--pad) 10px;border-bottom:1.5px solid var(--forest);flex-shrink:0;}
+.eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--crimson);margin-bottom:3px;}
+.name{font-family:'Playfair Display',serif;font-size:50px;font-weight:900;line-height:.88;color:var(--charcoal);letter-spacing:-1.5px;}
+.name span{color:var(--forest);}
+.title-line{margin-top:7px;font-size:11px;color:var(--text-sub);}
+.title-line strong{color:var(--forest-mid);font-weight:500;}
+.contact-row{margin-top:8px;display:flex;flex-wrap:wrap;gap:5px 16px;}
+.c-item{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:9px;color:var(--text-sub);text-decoration:none;}
+.c-item svg{width:10px;height:10px;fill:var(--forest);flex-shrink:0;}
+.c-item a{color:inherit;text-decoration:none;}
+.c-item a:hover{color:var(--forest);}
+
+/* KPI */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1.5px solid var(--forest);flex-shrink:0;}
+.kpi-cell{padding:0px var(--pad) 7px;border-right:1px solid var(--cream-dark);display:flex;flex-direction:column;gap:2px;}
+.kpi-cell:last-child{border-right:none;}
+.kpi-num{font-family:'Playfair Display',serif;font-size:27px;font-weight:900;color:var(--forest);line-height:1;display:flex;align-items:baseline;gap:2px;}
+.kpi-unit{font-family:'DM Mono',monospace;font-size:13px;color:var(--crimson);font-weight:500;}
+.kpi-lbl{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--charcoal);margin-top:2px;}
+.kpi-sub{font-size:10px;color:var(--text-sub);font-weight:400;}
+
+/* Über mich */
+.uber-band{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--forest);flex-shrink:0;}
+.uber-cell{padding:9px var(--pad);border-right:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:2px;}
+.uber-cell:last-child{border-right:none;}
+.proj-band{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--forest);flex-shrink:0;}
+.proj-label{grid-column:1/-1;padding:4px var(--pad) 0;font-family:'DM Mono',monospace;font-size:6.8px;letter-spacing:2.4px;text-transform:uppercase;color:rgba(244,239,228,.42);}
+.proj-cell{padding:6px var(--pad) 7px;border-right:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:1px;}
+.proj-cell:last-child{border-right:none;}
+.proj-name{font-family:'Playfair Display',serif;font-size:11.5px;font-weight:700;color:var(--cream);line-height:1.1;}
+.proj-meta{font-family:'DM Mono',monospace;font-size:6.2px;letter-spacing:.2px;color:rgba(244,239,228,.55);line-height:1.45;}
+.proj-claim{font-size:7.3px;color:rgba(244,239,228,.93);line-height:1.45;}
+.proj-status{font-family:'DM Mono',monospace;font-size:6.2px;letter-spacing:.4px;color:#A8D070;}
+.uber-lbl{font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(244,239,228,.45);}
+.uber-val{font-size:11px;color:var(--cream);line-height:1.5;}
+.uber-val strong{color:#A8D070;font-weight:500;}
+
+/* Section labels */
+.sec-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--crimson);margin-bottom:1px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--charcoal);padding-bottom:5px;border-bottom:1px solid var(--cream-dark);margin-bottom:4px;}
+
+/* PIP BAND — more bottom padding */
+.pip-band{flex-shrink:0;padding:6px var(--pad) 10px;border-bottom:1.5px solid var(--cream-dark);overflow:hidden;}
+.pip-band-header{display:flex;justify-content:flex-start;gap:12px;align-items:baseline;margin-bottom:4px;}
+.pip-band-subtitle{font-family:'DM Mono',monospace;font-size:7.5px;color:var(--light-gray);letter-spacing:.5px;}
+.pip-row-wrap{display:flex;align-items:flex-start;gap:12px;padding-bottom:6px;}
+.pip-half{display:flex;flex-direction:column;gap:1px;min-width:0;min-height:0;align-self:start;flex:1;}
+.pip-half-lbl{font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--mid-gray);padding-bottom:4px;border-bottom:1px dotted var(--cream-dark);margin-bottom:4px;}
+.pip-half-sep{width:1px;background:var(--cream-dark);flex-shrink:0;align-self:stretch;}
+.pip-cols{display:flex;flex-direction:column;gap:4px;align-items:flex-start;margin-top:0;}
+.pip-col{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;flex:1;}
+.pip-col-name{font-family:'DM Mono',monospace;font-size:7px;color:var(--text-sub);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;}
+.pip-2x5{display:grid;grid-template-columns:repeat(10,9px);grid-template-rows:1fr;gap:4.25px;}
+.p{width:9px;height:9px;border-radius:1px;border:1.5px solid var(--cream-dark);background:transparent;}
+.p.cr{background:var(--crimson);border-color:var(--crimson);}
+.p.fo{background:var(--forest);border-color:var(--forest);}
+.p.go{background:var(--gold);border-color:var(--gold);}
+.p.la{background:var(--forest);border-color:var(--forest);border-radius:50%;}
+
+/* ATS block — pushed down with more margin */
+.ats-block{
+  font-family:'DM Mono',monospace;font-size:5.5px;color:var(--light-gray);
+  letter-spacing:.3px;padding:2px 0 1px;margin-top:10px;
+  border-top:1px dotted var(--cream-dark);line-height:1.8;
+}
+
+/* RADAR BAND — more space between section label and radar titles */
+.radar-band{flex-shrink:0;display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;border-bottom:1.5px solid var(--cream-dark);padding:6px 0 2px;}
+.radar-col{display:flex;flex-direction:column;align-items:center;padding:0 10px;gap:4px;}
+.radar-col-lbl{font-family:'DM Mono',monospace;font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-sub);text-align:center;margin-bottom:2px;}
+.radar-band-sep{background:var(--cream-dark);}
+
+/* BOTTOM SECTION — compact */
+.bottom-cols{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0;padding-top:0;}
+.bottom-left{border-right:1.5px solid var(--cream-dark);padding:5px var(--pad) 3px;display:flex;flex-direction:column;}
+.bottom-right{padding:5px var(--pad) 3px;}
+
+/* Donut */
+.donut-section{display:flex;align-items:center;gap:16px;}
+.donut-spacer{flex:1;display:flex;align-items:center;}
+.donut-wrap{position:relative;flex-shrink:0;}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;}
+.donut-center-num{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--charcoal);line-height:1;}
+.donut-center-lbl{font-family:'DM Mono',monospace;font-size:7px;letter-spacing:1px;color:var(--light-gray);text-transform:uppercase;margin-top:2px;}
+.icon-grid{display:flex;flex-direction:column;gap:6px;flex:1;}
+.icon-row{display:flex;align-items:center;gap:8px;}
+.icon-box{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:2px;}
+.icon-box svg{width:15px;height:15px;}
+.icon-box.hospo{background:rgba(184,146,42,.13);}
+.icon-box.hospo svg{fill:var(--gold);}
+.icon-box.data{background:rgba(45,80,22,.12);}
+.icon-box.data svg{fill:var(--forest);}
+.icon-box.lang{background:rgba(125,26,26,.10);}
+.icon-box.lang svg{fill:var(--crimson);}
+.icon-info{display:flex;flex-direction:column;gap:1px;}
+.icon-domain{font-size:11px;font-weight:500;color:var(--charcoal);}
+.icon-sub{font-family:'DM Mono',monospace;font-size:8px;color:var(--mid-gray);}
+.icon-pct{margin-left:auto;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;flex-shrink:0;}
+.icon-pct.hospo{color:var(--gold);}
+.icon-pct.data{color:var(--forest);}
+.icon-pct.lang{color:var(--crimson);}
+
+/* Education */
+.edu-list{display:flex;flex-direction:column;gap:7px;margin-top:5px;}
+.edu-item{padding-left:9px;}
+.edu-item.fo{border-left:2.5px solid var(--forest);}
+.edu-item.go{border-left:2.5px solid var(--gold);}
+.edu-item.gr{border-left:2px solid var(--cream-dark);}
+.edu-name{font-size:11px;font-weight:500;color:var(--charcoal);}
+.edu-meta{font-family:'DM Mono',monospace;font-size:8.5px;margin-top:2px;}
+.edu-meta.cr{color:var(--crimson);}
+.edu-meta.go{color:var(--gold);}
+.edu-meta.gr{color:var(--mid-gray);}
+.edu-desc{font-size:10px;color:var(--text-sub);font-weight:300;line-height:1.45;margin-top:2px;}
+
+/* Timeline */
+.timeline-strip{flex-shrink:0;border-top:1.5px solid var(--forest);padding:7px var(--pad);background:var(--cream);}
+.timeline-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+.tl-legend{display:flex;gap:14px;}
+.tl-legend-item{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:8px;color:var(--text-sub);}
+.tl-legend-dot{width:8px;height:8px;border-radius:1px;}
+
+/* Bottom bar */
+.bottom-bar{background:var(--forest);padding:7px var(--pad);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.bottom-quote{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:10px;color:var(--cream);opacity:.9;}
+.bottom-mono{font-family:'DM Mono',monospace;font-size:8px;color:var(--gold);letter-spacing:1px;}
+
+/* Radar SVG — FIXED label alignment */
+.radar-svg{width:230px;height:168px;}
+.radar-svg .grid-poly{fill:none;stroke:rgba(0,0,0,0.07);stroke-width:0.6;}
+.radar-svg .axis-line{fill:none;stroke:rgba(0,0,0,0.07);stroke-width:0.6;}
+.radar-svg .radar-shape{stroke-width:2;}
+.radar-svg .radar-dot{r:3;}
+.radar-svg .radar-label{font:400 8px "DM Sans",sans-serif;fill:#3A3530;}
+.radar-svg .radar-label.top{text-anchor:middle;dominant-baseline:auto;}
+.radar-svg .radar-label.top-right{text-anchor:start;dominant-baseline:middle;}
+.radar-svg .radar-label.bottom-right{text-anchor:start;dominant-baseline:hanging;}
+.radar-svg .radar-label.bottom{text-anchor:middle;dominant-baseline:hanging;}
+.radar-svg .radar-label.bottom-left{text-anchor:end;dominant-baseline:hanging;}
+.radar-svg .radar-label.top-left{text-anchor:end;dominant-baseline:middle;}
+
+/* Donut ring (CSS conic-gradient) */
+.donut-ring{width:106px;height:106px;border-radius:50%;background:conic-gradient(var(--gold) 0% 85%,var(--forest) 85% 100%);-webkit-mask:radial-gradient(transparent 30px,#000 31px,#000 42px,transparent 43px);mask:radial-gradient(transparent 30px,#000 31px,#000 42px,transparent 43px);}
+
+/* Timeline chart (div-based lollipop) — stems FROM axis, dot at TIP, labels below bar */
+.timeline-chart{position:relative;height:200px;margin-top:4px;}
+.timeline-axis{position:absolute;left:24px;right:24px;top:50%;height:2px;background:var(--cream-dark);transform:translateY(-50%);}
+.timeline-tick{position:absolute;width:1px;height:6px;background:var(--mid-gray);top:50%;transform:translateY(-50%);z-index:1;}
+.timeline-year{position:absolute;top:calc(50% + 12px);font:500 8px "DM Mono",monospace;color:var(--mid-gray);text-align:left;}
+
+.timeline-role{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;transform:translateX(-50%);}
+.timeline-role.top{bottom:50%;}
+.timeline-role.bottom{top:50%;}
+
+.tl-stem{width:2px;flex-shrink:0;opacity:0.6;align-self:center;}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;border:2px solid var(--cream);box-shadow:0 1px 3px rgba(0,0,0,0.2);align-self:center;}
+.tl-bar{height:3px;border-radius:2px;position:absolute;left:50%;}
+.timeline-role.top .tl-bar{bottom:calc(50% + 8px);}
+.timeline-role.bottom .tl-bar{top:calc(50% + 8px);}
+
+.tl-labels{white-space:nowrap;display:flex;flex-direction:column;align-items:flex-start;margin-left:calc(50% + 6px);margin-top:5px;}
+.tl-label-name{font:600 9px "DM Sans",sans-serif;text-align:left;}
+.tl-label-sub{font:300 8px "DM Sans",sans-serif;color:var(--mid-gray);text-align:left;}
+
+</style>
+<script>(function(){if(window.innerWidth<481){var p=location.pathname.split('/'),f=p.pop();location.href=p.join('/')+'/mobile/'+f;}})();</script>
+</head>
+<body>
+
+
+<div class="a4">
+<div class="accent-bar"></div>
+
+<header class="header">
+  <div>
+    <div class="name">{{name}} <span>{{last_name}}</span></div>
+    <div class="title-line"><strong>{{skills_technologies}}</strong></div>
+    <div class="contact-row">
+      <span class="c-item">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <a href="mailto:b.pingarron.c@gmail.com" class="c-item">b.pingarron.c@gmail.com</a>
+      </span>
+      <span class="c-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+        <a href="https://github.com/B-Pingarron" target="_blank" class="c-item">github.com/B-Pingarron</a>
+      </span>
+       <span class="c-item">
+         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+         <a href="{{link_classic_url}}" target="_blank" class="c-item">{{link_classic}}</a>
+       </span>
+      <span class="c-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Berlin, DE
+      </span>
+    </div>
+  </div>
+</header>
+
+<div class="kpi-strip">
+  <div class="kpi-cell"><div class="kpi-num">10<span class="kpi-unit">+</span></div><div class="kpi-lbl">{{kpi_1_title}}</div><div class="kpi-sub">{{kpi_1_sub}}</div></div>
+  <div class="kpi-cell"><div class="kpi-num">2<span class="kpi-unit">×</span></div><div class="kpi-lbl">{{kpi_2_title}}</div><div class="kpi-sub">{{kpi_2_sub}}</div></div>
+  <div class="kpi-cell"><div class="kpi-num">3</div><div class="kpi-lbl">{{kpi_3_title}}</div><div class="kpi-sub">{{kpi_3_sub}}</div></div>
+  <div class="kpi-cell"><div class="kpi-num">7</div><div class="kpi-lbl">{{kpi_4_title}}</div><div class="kpi-sub">{{kpi_4_sub}}</div></div>
+</div>
+
+<div class="proj-band">
+  <div class="proj-label">{{proj_label}}</div>
+  <div class="proj-cell"><div class="proj-name">{{proj_redezeit_name}}</div><div class="proj-meta">{{proj_redezeit_meta}}</div><div class="proj-claim">{{proj_redezeit_claim}}</div></div>
+  <div class="proj-cell"><div class="proj-name">{{proj_playstore_name}}</div><div class="proj-meta">{{proj_playstore_meta}}</div><div class="proj-claim">{{proj_playstore_claim}}</div></div>
+  <div class="proj-cell"><div class="proj-name">{{proj_census_name}}</div><div class="proj-meta">{{proj_census_meta}}</div><div class="proj-claim">{{proj_census_claim}}</div><div class="proj-status">{{proj_census_status}}</div></div>
+</div>
+
+<!-- // 001 Tool Set -->
+<div class="pip-band">
+  <div class="pip-band-header">
+    <div class="sec-label">{{section_001_label}}</div>
+    <div class="pip-band-subtitle">{{pip_band_subtitle}}</div>
+  </div>
+  <div class="pip-row-wrap">
+      {{pip_band}}
+  </div>
+  <!-- ATS block: split into two short lines so neither wraps -->
+  <div class="ats-block">
+    {{ats_bloc_1}}<br>
+    {{ats_bloc_2}}
+  </div>
+</div>
+
+<!-- // 002 Kompetenz-Profile — radars (inline SVG) with FIXED label alignment -->
+<div class="radar-band">
+  <div class="radar-col">
+    <div class="sec-label" style="text-align:left;">{{section_002_label}}</div>
+    <div class="pip-band-subtitle">{{radar_band_subtitle}}</div>
+    <div class="radar-col-lbl" style="margin-top:3px;">{{radar_1_title}}</div>
+    <svg class="radar-svg" viewBox="0 0 230 168" xmlns="http://www.w3.org/2000/svg">
+      <!-- Grid (3 concentric layers) -->
+      <polygon class="grid-poly" points="115,38 164.4,73.9 145.6,131.1 84.4,131.1 65.6,73.9"/>
+      <polygon class="grid-poly" points="115,56.2 147.1,79.5 134.9,116.7 95.1,116.7 82.9,79.5"/>
+      <polygon class="grid-poly" points="115,74.4 129.8,85.2 124.2,102.3 105.8,102.3 100.2,85.2"/>
+      <!-- Axis lines -->
+      <line class="axis-line" x1="115" y1="90" x2="115" y2="38"/>
+      <line class="axis-line" x1="115" y1="90" x2="164.4" y2="73.9"/>
+      <line class="axis-line" x1="115" y1="90" x2="145.6" y2="131.1"/>
+      <line class="axis-line" x1="115" y1="90" x2="84.4" y2="131.1"/>
+      <line class="axis-line" x1="115" y1="90" x2="65.6" y2="73.9"/>
+      <!-- Data shape -->
+      <polygon class="radar-shape" fill="rgba(45,80,22,0.14)" stroke="#2D5016" points="115,42.56 159.93,77.62 136.16,127.86 93.06,121.08 81.29,78.65"/>
+      <circle class="radar-dot" cx="115" cy="42.56" fill="#2D5016"/>
+      <circle class="radar-dot" cx="159.93" cy="77.62" fill="#2D5016"/>
+      <circle class="radar-dot" cx="136.16" cy="127.86" fill="#2D5016"/>
+      <circle class="radar-dot" cx="93.06" cy="121.08" fill="#2D5016"/>
+      <circle class="radar-dot" cx="81.29" cy="78.65" fill="#2D5016"/>
+      <!-- Labels -->
+      <text class="radar-label top" x="115" y="18">{{radar_1_axis_1}}</text>
+      <text class="radar-label top-right" x="172" y="72">{{radar_1_axis_2}}</text>
+      <text class="radar-label bottom-right" x="155" y="148">{{radar_1_axis_3}}</text>
+      <text class="radar-label bottom-left" x="75" y="148">{{radar_1_axis_4}}</text>
+      <text class="radar-label top-left" x="58" y="72">{{radar_1_axis_5}}</text>
+    </svg>
+  </div>
+  <div class="radar-band-sep"></div>
+  <div class="radar-col">
+    <div class="sec-label" style="text-align:left;visibility:hidden;">{{section_002_label}}</div>
+    <div class="radar-col-lbl" style="margin-top:3px;">{{radar_2_title}}</div>
+    <svg class="radar-svg" viewBox="0 0 230 168" xmlns="http://www.w3.org/2000/svg">
+      <!-- Grid (3 concentric layers) -->
+      <polygon class="grid-poly" points="115,44 156.9,67.5 156.9,118.5 115,142 73.1,118.5 73.1,67.5"/>
+      <polygon class="grid-poly" points="115,60.1 142.2,75.4 142.2,108.5 115,123.8 87.8,108.5 87.8,75.4"/>
+      <polygon class="grid-poly" points="115,76.2 127.6,83.3 127.6,98.6 115,105.6 102.4,98.6 102.4,83.3"/>
+      <!-- Axis lines -->
+      <line class="axis-line" x1="115" y1="90" x2="115" y2="44"/>
+      <line class="axis-line" x1="115" y1="90" x2="156.9" y2="67.5"/>
+      <line class="axis-line" x1="115" y1="90" x2="156.9" y2="118.5"/>
+      <line class="axis-line" x1="115" y1="90" x2="115" y2="142"/>
+      <line class="axis-line" x1="115" y1="90" x2="73.1" y2="118.5"/>
+      <line class="axis-line" x1="115" y1="90" x2="73.1" y2="67.5"/>
+      <!-- Data shape -->
+      <polygon class="radar-shape" fill="rgba(125,26,26,0.11)" stroke="#7D1A1A" points="115,47.64 152.49,69.32 149.09,116.07 115,133.96 77.7,113.23 80.11,72.37"/>
+      <circle class="radar-dot" cx="115" cy="47.64" fill="#7D1A1A"/>
+      <circle class="radar-dot" cx="152.49" cy="69.32" fill="#7D1A1A"/>
+      <circle class="radar-dot" cx="149.09" cy="116.07" fill="#7D1A1A"/>
+      <circle class="radar-dot" cx="115" cy="133.96" fill="#7D1A1A"/>
+      <circle class="radar-dot" cx="77.7" cy="113.23" fill="#7D1A1A"/>
+      <circle class="radar-dot" cx="80.11" cy="72.37" fill="#7D1A1A"/>
+      <!-- Labels -->
+      <text class="radar-label top" x="115" y="26">{{radar_2_axis_1}}</text>
+      <text class="radar-label top-right" x="168" y="62">{{radar_2_axis_2}}</text>
+      <text class="radar-label bottom-right" x="168" y="128">{{radar_2_axis_3}}</text>
+      <text class="radar-label bottom" x="115" y="158">{{radar_2_axis_4}}</text>
+      <text class="radar-label bottom-left" x="62" y="128">{{radar_2_axis_5}}</text>
+      <text class="radar-label top-left" x="62" y="62">{{radar_2_axis_6}}</text>
+    </svg>
+  </div>
+  <div class="radar-band-sep"></div>
+  <div class="radar-col">
+    <div class="sec-label" style="text-align:left;visibility:hidden;">{{section_002_label}}</div>
+    <div class="radar-col-lbl" style="margin-top:3px;">{{radar_3_title}}</div>
+    <svg class="radar-svg" viewBox="0 0 230 168" xmlns="http://www.w3.org/2000/svg">
+      <!-- Grid (3 concentric layers) -->
+      <polygon class="grid-poly" points="115,38 164.4,73.9 145.6,131.1 84.4,131.1 65.6,73.9"/>
+      <polygon class="grid-poly" points="115,56.2 147.1,79.5 134.9,116.7 95.1,116.7 82.9,79.5"/>
+      <polygon class="grid-poly" points="115,74.4 129.8,85.2 124.2,102.3 105.8,102.3 100.2,85.2"/>
+      <!-- Axis lines -->
+      <line class="axis-line" x1="115" y1="90" x2="115" y2="38"/>
+      <line class="axis-line" x1="115" y1="90" x2="164.4" y2="73.9"/>
+      <line class="axis-line" x1="115" y1="90" x2="145.6" y2="131.1"/>
+      <line class="axis-line" x1="115" y1="90" x2="84.4" y2="131.1"/>
+      <line class="axis-line" x1="115" y1="90" x2="65.6" y2="73.9"/>
+      <!-- Data shape -->
+      <polygon class="radar-shape" fill="rgba(184,146,42,0.13)" stroke="#B8922A" points="115,47.4 151.92,80.12 131.2,124.08 88.8,124.08 78.08,80.12"/>
+      <circle class="radar-dot" cx="115" cy="47.4" fill="#B8922A"/>
+      <circle class="radar-dot" cx="151.92" cy="80.12" fill="#B8922A"/>
+      <circle class="radar-dot" cx="131.2" cy="124.08" fill="#B8922A"/>
+      <circle class="radar-dot" cx="88.8" cy="124.08" fill="#B8922A"/>
+      <circle class="radar-dot" cx="78.08" cy="80.12" fill="#B8922A"/>
+      <!-- Labels -->
+      <text class="radar-label top" x="115" y="18">{{radar_3_axis_1}}</text>
+      <text class="radar-label top-right" x="172" y="72">{{radar_3_axis_2}}</text>
+      <text class="radar-label bottom-right" x="155" y="148">{{radar_3_axis_3}}</text>
+      <text class="radar-label bottom-left" x="75" y="148">{{radar_3_axis_4}}</text>
+      <text class="radar-label top-left" x="58" y="72">{{radar_3_axis_5}}</text>
+    </svg>
+  </div>
+</div>
+
+<!-- // 003 + // 004 bottom columns -->
+<div class="bottom-cols">
+  <div class="bottom-left">
+    <div class="sec-label">{{section_003_label}}</div>
+    <div class="sec-title">{{section_003_title}}</div>
+      <div class="donut-spacer">
+        <div class="donut-section">
+          <div class="donut-wrap">
+            <div class="donut-ring"></div>
+            <div class="donut-center"><div class="donut-center-num">{{donut_years}}</div><div class="donut-center-lbl">{{donut_text}}</div></div>
+          </div>
+          <div class="icon-grid">
+            <div class="icon-row">
+              <div class="icon-box hospo"><svg viewBox="0 0 24 24"><path d="M20 3H4l8 9.46V19H8v2h8v-2h-4v-6.54L20 3zm-4.27 2L12 9.98 8.27 5h7.46z"/></svg></div>
+              <div class="icon-info"><div class="icon-domain">{{donut_legend_1_title}}</div><div class="icon-sub">{{donut_legend_1_sub}}</div></div>
+              <div class="icon-pct hospo">{{donut_hospo}}%</div>
+            </div>
+            <div class="icon-row">
+              <div class="icon-box data"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H7v-2h5v2zm5-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+              <div class="icon-info"><div class="icon-domain">{{donut_legend_2_title}}</div><div class="icon-sub">{{donut_legend_2_sub}}</div></div>
+              <div class="icon-pct data">{{donut_data}}%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <div class="bottom-right">
+    <div class="sec-label">{{section_004_label}}</div>
+    <div class="sec-title">{{section_004_title}}</div>
+    <div class="edu-list">
+      <div class="edu-item fo"><div class="edu-name">{{edu_1_name}}</div><div class="edu-meta cr">{{edu_1_meta}}</div><div class="edu-desc">{{edu_1_desc}}</div></div>
+      <div class="edu-item go"><div class="edu-name">{{edu_2_name}}</div><div class="edu-meta go">{{edu_2_meta}}</div><div class="edu-desc">{{edu_2_desc}}</div></div>
+      <div class="edu-item gr"><div class="edu-name">{{edu_3_name}}</div><div class="edu-meta gr">{{edu_3_meta}}</div></div>
+      <div class="edu-item gr"><div class="edu-name">{{edu_4_name}}</div><div class="edu-meta gr">{{edu_4_meta}}</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- // 005 Karriere-Timeline — LOLLIPOP DESIGN — expanded to 2026 -->
+<div class="timeline-strip">
+  <div class="timeline-header">
+    <div class="sec-label">{{section_005_label}}</div>
+    <div class="tl-legend">
+      <div class="tl-legend-item"><div class="tl-legend-dot" style="background:#B8922A"></div>{{timeline_legend_1}}</div>
+      <div class="tl-legend-item"><div class="tl-legend-dot" style="background:#7D1A1A"></div>{{timeline_legend_2}}</div>
+      <div class="tl-legend-item"><div class="tl-legend-dot" style="background:#2D5016"></div>{{timeline_legend_3}}</div>
+    </div>
+  </div>
+  <div class="timeline-chart">
+    {{timeline_chart}}
+
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div class="bottom-quote">"{{bottom_quote}}"</div>
+  <div class="bottom-mono"><a href="https://github.com/B-Pingarron" target="_blank" style="color:inherit;text-decoration:none;">github.com/B-Pingarron</a></div>
+</div>
+</div>
+
+
+</body>
+</html>
