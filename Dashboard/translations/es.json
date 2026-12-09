@@ -113,7 +113,7 @@
     "proj_redezeit_meta": "Proyecto de graduación IHK · Selenium · BeautifulSoup · scikit-learn · PostgreSQL (Supabase) · Power BI",
     "proj_redezeit_claim": "Siete scrapers contra dashboards de Looker Studio y después PostgreSQL. Análisis en Jupyter: KMeans con k elegido por silhouette, Isolation Forest para anomalías, descomposición estacional, reglas de asociación Apriori. Salida: informe Power BI, estudio escrito y dos presentaciones.",
     "proj_playstore_name": "Análisis Play Store",
-    "proj_playstore_meta": "Grupo de cuatro · Python · Streamlit",
+    "proj_playstore_meta": "Grupo de cuatro · dirección del desarrollo · Python · Streamlit",
     "proj_playstore_claim": "Export de Kaggle del Play Store deduplicado de 10.840 a 9.659 apps únicas; dashboard interactivo en Streamlit de seis páginas sobre categoría, valoración, precio e instalaciones.",
     "proj_census_name": "Cocktail Census",
     "proj_census_meta": "Iniciativa propia · React/TypeScript · Supabase",
