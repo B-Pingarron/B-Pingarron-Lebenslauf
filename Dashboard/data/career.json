@@ -394,6 +394,8 @@
         "garnish_specs_derived": 66,
         "garnish_patterns": "single 36, additive 22, composite 7, none 1",
         "sql_migrations": 19,
+        "lessons": 6,
+        "barnerd_lib_modules": 24,
         "vote_values": "agree / disagree, no user identity",
         "unit_of_analysis": "one cocktail spec; votes are per recipe variant, anonymous"
       },
