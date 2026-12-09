@@ -319,19 +319,37 @@
       "name_key": "proj_playstore_name",
       "meta_key": "proj_playstore_meta",
       "claim_keys": [
-        "proj_playstore_claim_1",
-        "proj_playstore_claim_2"
+        "proj_playstore_claim"
       ],
       "stack": [
         "Python",
-        "Streamlit"
+        "Streamlit",
+        "pandas",
+        "Plotly"
       ],
       "url": null,
-      "status": "Needs revamp — untouched since the course.",
+      "status": "Course group work, four people. Needs revamp — untouched since the course.",
+      "public_blocker": "Lives on the Stringsdaemon identity, which ADR-039 forbids in job-facing material. A fork under B-Pingarron is required before any link. Also committed: .idea/, an 11 MB background image, and a second full dataset copy under pages/.",
+      "evidence": "github.com/Stringsdaemon/datavis_g5 — Home_Page.py + pages/ (782 lines), google_clean_v3.csv (9,659 rows), pages/google_clean_v2.csv (10,840 rows), erste blick.ipynb, GooglePlayAnalysis.pptx, Datenvisualisierung_mit_Python_G_5.odt",
+      "metrics": {
+        "apps_after_dedup": 9659,
+        "duplicates_removed": 1181,
+        "rows_before_dedup": 10840,
+        "categories": 33,
+        "mean_rating": 4.176,
+        "total_installs_lower_bound": 75122937527,
+        "median_installs": 100000,
+        "streamlit_pages": 6,
+        "app_lines": 782,
+        "group_size": 4,
+        "source": "Kaggle lava18/google-play-store-apps",
+        "unit_of_analysis": "one row per Play Store app listing (not per user, not per install)"
+      },
+      "may_not_claim": "No Play Store API and no scraping — the data is a static Kaggle export. No share of the group work: nothing on disk records one, and one of the six pages is another member's. No machine learning, no model, no database. The notebook does not reproduce the de-duplication: it reads and overwrites the same file.",
       "pipeline": [
         {
           "stage": "quelle",
-          "tool": "API"
+          "tool": "Kaggle CSV"
         },
         {
           "stage": "erhebung",
@@ -357,27 +375,36 @@
       "name_key": "proj_census_name",
       "meta_key": "proj_census_meta",
       "claim_keys": [
-        "proj_census_claim_1",
-        "proj_census_claim_2",
-        "proj_census_claim_3"
+        "proj_census_claim"
       ],
       "stack": [
         "React/TypeScript",
         "Supabase",
-        "Jupyter"
+        "Python"
       ],
-      "url": "https://b-pingarron.github.io/Cocktail-Census",
-      "url_verified": false,
-      "may_not_claim": "Analysis or findings. No analysis exists yet.",
-      "evidence": "01_BarNerd/apps/census/Data/garnish_cleaning.ipynb, 01_BarNerd/Data/ lesson sequence 01-06, garnish taxonomy",
+      "url": null,
+      "url_note": "https://b-pingarron.github.io/Cocktail-Census returned HTTP 404 on 2026-12-09: the repo is private and has_pages is false. Do not publish the link until Pages is enabled and the repo is public.",
+      "may_not_claim": "Findings or user-behaviour conclusions from votes — the vote data has not been analysed. The recipe corpus has been analysed (taxonomy and tier work in 01_BarNerd/Data/); that is corpus analysis, not vote analysis. No 'around 600 recipes': the curated set is 100. No live link: the Pages URL is 404.",
+      "evidence": "01_BarNerd/Data/ — extract_cocktails.py, cocktails-100.csv (100), curated_clean.csv (119), analysis_v2.ipynb (38 cells), garnish-taxonomy-review.ipynb (66 specs). 01_BarNerd/apps/census/src/db/ — 19 SQL migrations; schema.sql defines public.votes (anonymous, agree/disagree). The previously cited notebook (apps/census/Data/garnish_cleaning.ipynb) is one import line and proves nothing.",
+      "metrics": {
+        "curated_cocktails": 100,
+        "cleaned_records": 119,
+        "raw_recipe_rows": 8816,
+        "garnishes_distinct": 35,
+        "garnish_specs_derived": 66,
+        "garnish_patterns": "single 36, additive 22, composite 7, none 1",
+        "sql_migrations": 19,
+        "vote_values": "agree / disagree, no user identity",
+        "unit_of_analysis": "one cocktail spec; votes are per recipe variant, anonymous"
+      },
       "pipeline": [
         {
           "stage": "quelle",
-          "tool": "API"
+          "tool": "Difford's Guide export"
         },
         {
           "stage": "erhebung",
-          "tool": "Jupyter"
+          "tool": "Python"
         },
         {
           "stage": "modell",
@@ -389,7 +416,7 @@
         },
         {
           "stage": "darstellung",
-          "tool": "Web-App"
+          "tool": "React/TypeScript"
         }
       ]
     }
