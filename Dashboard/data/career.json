@@ -345,7 +345,7 @@
         "source": "Kaggle lava18/google-play-store-apps",
         "unit_of_analysis": "one row per Play Store app listing (not per user, not per install)"
       },
-      "may_not_claim": "No Play Store API and no scraping — the data is a static Kaggle export. No share of the group work: nothing on disk records one, and one of the six pages is another member's. No machine learning, no model, no database. The notebook does not reproduce the de-duplication: it reads and overwrites the same file.",
+      "may_not_claim": "No Play Store API and no scraping — the data is a static Kaggle export. No share of the group work: nothing on disk records one, and the one page named for another member was built by Bernardo as well. No machine learning, no model, no database. The notebook does not reproduce the de-duplication: it reads and overwrites the same file.",
       "pipeline": [
         {
           "stage": "quelle",
