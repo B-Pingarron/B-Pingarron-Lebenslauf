@@ -110,7 +110,7 @@
     "early_work_line": "Futsal coach for children (8–12) · Lifeguard (open-air pool) — Madrid, until 2013",
     "radar_band_subtitle": "Self-assessment · scale 0–10",
     "proj_redezeit_name": "Redezeit",
-    "proj_redezeit_meta": "IHK graduation project · Selenium · Ollama · Supabase · Power BI",
+    "proj_redezeit_meta": "IHK graduation project · Selenium · BeautifulSoup · scikit-learn · PostgreSQL (Supabase) · Power BI",
     "proj_redezeit_claim": "Seven scrapers against Looker Studio dashboards, then PostgreSQL. Analysis in Jupyter: KMeans with silhouette-selected k, Isolation Forest for anomalies, seasonal decomposition, Apriori association rules. Output: Power BI report, written study, two stakeholder decks.",
     "proj_playstore_name": "Play Store Analysis",
     "proj_playstore_meta": "Group work, roughly 70 % mine · Python · Streamlit",

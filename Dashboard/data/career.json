@@ -261,15 +261,34 @@
         "proj_redezeit_claim_3"
       ],
       "stack": [
-        "Python",
-        "Selenium",
-        "Ollama",
-        "Supabase",
-        "Power BI"
-      ],
-      "url": null,
-      "public_blocker": "Contains third-party customer data. Anonymise before publishing.",
-      "evidence": "02_DataCraft/Portfolio/Redezeit-Analyse/src/analytix/redezeit_analytix/ — Datenüberblick.ipynb, TiefereAnayse.ipynb, StudieRedezeitAnalytics.docx, src/powerpoint/*.pptx. Public MIT repo: AmerorasWorks/Redezeit-Analyse",
+      "Python",
+      "Selenium",
+      "BeautifulSoup",
+      "scikit-learn",
+      "PostgreSQL (Supabase)",
+      "Power BI"
+    ],
+    "url": null,
+    "public_blocker": "Third-party organisation's analytics (aggregate only, no person-level records). Appinio survey material in the same repo has no redistribution licence. readme.md:78 credits a non-job-facing identity.",
+    "evidence": "02_DataCraft/Portfolio/Redezeit-Analyse/ — src/data/clean/*.csv (all quoted numbers), src/scraper/*, src/utils/*, both notebooks, and the two client documents. Claim source of truth is src/powerpoint/Präsentation der Analysen.pptx, which states on slides 13 and 22 that the analysis groups DAYS, not users. The StudieRedezeitAnalytics.docx drops that caveat and contains superseded figures — do not quote it. Public MIT repo: AmerorasWorks/Redezeit-Analyse",
+    "metrics": {
+      "period": "2022-03-12 to 2025-07-24",
+      "daily_snapshots": 1170,
+      "scrape_runs": 1209,
+      "page_views": 149816,
+      "daily_users_aggregate": 59560,
+      "peak_daily_users": 272,
+      "mean_bounce_pct": 27.09,
+      "event_rows": 19760,
+      "event_types": 5,
+      "traffic_sources": 340,
+      "landing_pages": 376,
+      "anomaly_days": 12,
+      "anomaly_parameter": "IsolationForest contamination=0.01 over 1147 days",
+      "female_share_pct": 82,
+      "male_total": 1505,
+      "unit_of_analysis": "calendar day (no person-level data exists)"
+    },
       "pipeline": [
         {
           "stage": "quelle",

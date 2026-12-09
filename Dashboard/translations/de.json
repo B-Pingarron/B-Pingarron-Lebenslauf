@@ -110,7 +110,7 @@
     "early_work_line": "Futsaltrainer für Kinder (8–12) · Rettungsschwimmer (Freibad) — Madrid, bis 2013",
     "radar_band_subtitle": "Selbsteinschätzung · Skala 0–10",
     "proj_redezeit_name": "Redezeit",
-    "proj_redezeit_meta": "IHK-Abschlussprojekt · Selenium · Ollama · Supabase · Power BI",
+    "proj_redezeit_meta": "IHK-Abschlussprojekt · Selenium · BeautifulSoup · scikit-learn · PostgreSQL (Supabase) · Power BI",
     "proj_redezeit_claim": "Sieben Scraper gegen Looker-Studio-Dashboards, danach PostgreSQL. Auswertung in Jupyter: KMeans mit silhouette-optimiertem k, Isolation Forest für Anomalien, Saisonzerlegung, Apriori-Assoziationsregeln. Ergebnis: Power-BI-Report, Studie und zwei Präsentationen.",
     "proj_playstore_name": "Play Store Analyse",
     "proj_playstore_meta": "Gruppenarbeit, rund 70 % von mir · Python · Streamlit",

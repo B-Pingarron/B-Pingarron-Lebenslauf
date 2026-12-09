@@ -110,7 +110,7 @@
     "early_work_line": "Entrenador de fútbol sala infantil (8–12) · Socorrista (piscina) — Madrid, hasta 2013",
     "radar_band_subtitle": "Autoevaluación · escala 0–10",
     "proj_redezeit_name": "Redezeit",
-    "proj_redezeit_meta": "Proyecto de graduación IHK · Selenium · Ollama · Supabase · Power BI",
+    "proj_redezeit_meta": "Proyecto de graduación IHK · Selenium · BeautifulSoup · scikit-learn · PostgreSQL (Supabase) · Power BI",
     "proj_redezeit_claim": "Siete scrapers contra dashboards de Looker Studio y después PostgreSQL. Análisis en Jupyter: KMeans con k elegido por silhouette, Isolation Forest para anomalías, descomposición estacional, reglas de asociación Apriori. Salida: informe Power BI, estudio escrito y dos presentaciones.",
     "proj_playstore_name": "Análisis Play Store",
     "proj_playstore_meta": "Trabajo en grupo, ~70 % mío · Python · Streamlit",
