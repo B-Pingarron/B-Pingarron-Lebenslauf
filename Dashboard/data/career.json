@@ -337,6 +337,8 @@
         "rows_before_dedup": 10840,
         "categories": 33,
         "mean_rating": 4.176,
+        "median_rating": 4.3,
+        "ratings_imputed_pct": 15.1,
         "total_installs_lower_bound": 75122937527,
         "median_installs": 100000,
         "streamlit_pages": 6,
@@ -345,7 +347,7 @@
         "source": "Kaggle lava18/google-play-store-apps",
         "unit_of_analysis": "one row per Play Store app listing (not per user, not per install)"
       },
-      "may_not_claim": "No Play Store API and no scraping — the data is a static Kaggle export. No share of the group work: nothing on disk records one, and the one page named for another member was built by Bernardo as well. No machine learning, no model, no database. The notebook does not reproduce the de-duplication: it reads and overwrites the same file.",
+      "may_not_claim": "No Play Store API and no scraping — the data is a static Kaggle export. No share of the group work: nothing on disk records one, and the one page named for another member was built by Bernardo as well. No machine learning, no model, no database. The notebook does not reproduce the de-duplication: it reads and overwrites the same file. 15.1 % of ratings were mean-imputed upstream of every published figure: quote the median (4.30) as well as the mean.",
       "pipeline": [
         {
           "stage": "quelle",
