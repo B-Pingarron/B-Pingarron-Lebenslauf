@@ -10,10 +10,11 @@
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 3rem 1rem;
     background: #F4EFE4;
     font-family: 'DM Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -36,6 +37,17 @@
     margin-bottom: 2.5rem;
     border-bottom: 2px solid #9A3E2A;
   }
+  .group { margin-bottom: 2rem; }
+  .group:last-child { margin-bottom: 0; }
+  .label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: #8A8378;
+    margin-bottom: 0.9rem;
+  }
+  .group.secondary .label { color: #A9A296; }
   .links {
     display: flex;
     gap: 2.5rem;
@@ -58,8 +70,27 @@
     color: #9A3E2A;
     border-bottom-color: #9A3E2A;
   }
+  .group.secondary .links a { color: #6F6A61; font-size: 0.75rem; }
+  .pdfs {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+  }
+  .pdfs a {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: #8A8378;
+    text-decoration: none;
+    border-bottom: 1px solid #D8D1C4;
+    padding-bottom: 0.05rem;
+    transition: color 0.25s ease, border-bottom-color 0.25s ease;
+  }
+  .pdfs a:hover { color: #9A3E2A; border-bottom-color: #9A3E2A; }
   @media (max-width: 520px) {
     .links { gap: 1.25rem; flex-direction: column; align-items: center; }
+    .pdfs { gap: 0.9rem; }
   }
 </style>
 </head>
@@ -69,11 +100,35 @@
       <div>Bernardo</div>
       <div>Pingarrón Cárdenas</div>
     </div>
-    <div class="links">
-      <a href="Dashboard/dist/dashboard_en.html">English</a>
-      <a href="Dashboard/dist/dashboard_de.html">Deutsch</a>
-      <a href="Dashboard/dist/dashboard_es.html">Español</a>
+
+    <div class="group">
+      <div class="label">Dashboard · one page</div>
+      <div class="links">
+        <a href="Dashboard/dashboard_de.html" hreflang="de">Deutsch</a>
+        <a href="Dashboard/dashboard_en.html" hreflang="en">English</a>
+        <a href="Dashboard/dashboard_es.html" hreflang="es">Español</a>
+      </div>
+      <div class="pdfs">
+        <a href="Resumes/b_pingarron_dashboard_DE.pdf">PDF · DE</a>
+        <a href="Resumes/b_pingarron_dashboard_EN.pdf">PDF · EN</a>
+        <a href="Resumes/b_pingarron_dashboard_ES.pdf">PDF · ES</a>
+      </div>
     </div>
+
+    <div class="group">
+      <div class="label">Two pages · Classic</div>
+      <div class="links">
+        <a href="Classic/dist/classic_de.html" hreflang="de">Deutsch</a>
+        <a href="Classic/dist/classic_en.html" hreflang="en">English</a>
+        <a href="Classic/dist/classic_es.html" hreflang="es">Español</a>
+      </div>
+      <div class="pdfs">
+        <a href="Resumes/b_pingarron_classic_DE.pdf">PDF · DE</a>
+        <a href="Resumes/b_pingarron_classic_EN.pdf">PDF · EN</a>
+        <a href="Resumes/b_pingarron_classic_ES.pdf">PDF · ES</a>
+      </div>
+    </div>
+
   </div>
 </body>
 </html>
