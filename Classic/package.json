@@ -1,0 +1,9 @@
+{
+  "name": "classic-resume",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "echo \"No tests configured yet\""
+  }
+}

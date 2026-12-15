@@ -95,7 +95,7 @@ body{
   <div class="contact-row">
     <a href="mailto:b.pingarron.c@gmail.com">b.pingarron.c@gmail.com</a>
     <a href="https://github.com/B-Pingarron" target="_blank">github.com/B-Pingarron</a>
-    <a href="https://b-pingarron.github.io/B-Pingarron-Dashboard-Lebenslauf/" target="_blank">Dashboard Resume</a>
+    <a href="https://b-pingarron.github.io/B-Pingarron-Lebenslauf/Dashboard/dashboard_en.html" target="_blank">Dashboard Resume</a>
     Berlin, Germany
   </div>
 </div>
@@ -103,7 +103,7 @@ body{
 <!-- PROFILE -->
 <div class="section">
   <div class="section-title">Professional Profile</div>
-  <div class="profile-text">Analytical Data Analyst with a hospitality background — 10+ years of experience in bottleneck identification, process optimization, and cross-functional coordination. Completed: Smart Future Campus (formerly DataCraft Academy) Bootcamp (Python, SQL, Power BI, Machine Learning). I translate operational complexity into data-driven decisions.</div>
+  <div class="profile-text">Data analyst with hands-on experience building AI-powered systems. Ten years in hospitality across London and Berlin: finding bottlenecks, rebuilding processes, coordinating between stations. Completed: DataCraft Academy (now Smart Future Campus), Python · SQL · Power BI · Machine Learning. I translate operational complexity into data-driven decisions.</div>
 </div>
 
 <!-- SKILLS -->
@@ -111,7 +111,7 @@ body{
   <div class="section-title">Technical Skills</div>
   <div class="skill-row"><span class="skill-cat">Programming</span><span class="skill-val">Python (pandas, numpy, seaborn, matplotlib), SQL</span></div>
   <div class="skill-row"><span class="skill-cat">BI & Visualization</span><span class="skill-val">Power BI, Excel, Power Query, Data Visualization, Dashboards, KPI Reporting</span></div>
-  <div class="skill-row"><span class="skill-cat">Data & Processes</span><span class="skill-val">Data Classicing, Data Preparation, ETL, Data Modeling, Business Intelligence</span></div>
+  <div class="skill-row"><span class="skill-cat">Data & Processes</span><span class="skill-val">Data Cleaning, Data Preparation, ETL, Data Modeling, Business Intelligence</span></div>
   <div class="skill-row"><span class="skill-cat">Deployment & Tools</span><span class="skill-val">Git, GitHub, Streamlit, LLM Prompting, Machine Learning (Basics), API Integration</span></div>
   <div class="skill-row"><span class="skill-cat">Soft Skills</span><span class="skill-val">Team Leadership, Problem Solving, Workflow Optimization, Agility, Adaptability</span></div>
 </div>
@@ -122,14 +122,14 @@ body{
 
   <div class="role">
     <div class="role-header">
-      <div class="role-company">Smart Future Campus</div>
-      <div class="role-sub">formerly DataCraft Academy · Remote, Munich</div>
+      <div class="role-company">DataCraft Academy</div>
+      <div class="role-sub">now Smart Future Campus · Remote, Munich</div>
       <div class="role-date">2024 – 2025</div>
     </div>
     <div class="role-title">Data Analyst (Full-time Training, completed)</div>
     <ul class="bullets">
       <li>Completed full-time bootcamp focusing on Python, SQL, Power BI, and Machine Learning.</li>
-      <li>Developed data Classicing pipelines in Python (pandas) and created interactive dashboards in Power BI for KPI visualization.</li>
+      <li>Developed data cleaning pipelines in Python (pandas) and created interactive dashboards in Power BI for KPI visualization.</li>
       <li>Worked with real datasets on projects involving ETL processes, data modeling, and exploratory data analysis.</li>
     </ul>
   </div>
@@ -166,9 +166,9 @@ body{
     <div class="role-header">
       <div class="role-company">Monkey Bar</div>
       <div class="role-sub">Berlin</div>
-      <div class="role-date">2017 – 2019</div>
+      <div class="role-date">2018 – 2019</div>
     </div>
-    <div class="role-title">Chef de Rang (Bar)</div>
+    <div class="role-title">Maître D'</div>
     <ul class="bullets">
       <li>Responsible for mise en place, batch production, inventory control, and fresh goods logistics.</li>
       <li>Structured production and storage processes to ensure smooth service operations.</li>
@@ -181,7 +181,7 @@ body{
       <div class="role-sub">Berlin</div>
       <div class="role-date">2015 – 2017</div>
     </div>
-    <div class="role-title">Head Bartender / Bartender / Head Bartender</div>
+    <div class="role-title">Head Bartender / Barkeeper / Head Barkeeper</div>
     <ul class="bullets">
       <li>Leadership positions in several renowned Berlin bar establishments; responsible for bar management, team leadership, and operational coordination.</li>
     </ul>
@@ -197,18 +197,68 @@ body{
 </div>
 
 <!-- EDUCATION -->
+<!-- PROJECTS -->
+<div class="section" style="page-break-before: always; break-before: page;">
+  <div class="section-title">Projects</div>
+  <div class="role">
+    <div class="role-header">
+      <div class="role-left">
+        <span class="role-company">Redezeit — web analytics for a non-profit</span>
+        <span class="role-sub">7 scrapers · PostgreSQL · Power BI</span>
+      </div>
+      <span class="role-date">2024 – 2025</span>
+    </div>
+    <div class="role-title">Python · Selenium · BeautifulSoup · scikit-learn · PostgreSQL · Power BI</div>
+    <ul class="bullets">
+      <li>Seven Selenium scrapers against Looker Studio dashboards with no API; 1,209 runs across 40 months (data window 03/2022–07/2025), made resumable by an append-only log.</li>
+      <li>PostgreSQL schema around a date dimension; exploratory day-level analysis (KMeans, Isolation Forest, Apriori) and a Power BI report. No personal data — the source returns aggregates only.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-header">
+      <div class="role-left">
+        <span class="role-company">FlexAppeal Churn — model comparison</span>
+        <span class="role-sub">IHK certification, group project · KNIME</span>
+      </div>
+      <span class="role-date">2025</span>
+    </div>
+    <div class="role-title">KNIME · Python · Power BI</div>
+    <ul class="bullets">
+      <li>4,000 member records, one row per member, a snapshot rather than a time series; the group compared four models against a majority-class baseline.</li>
+      <li>Within the group, logistic regression led at 7.1 % error against a 26.5 % baseline — about a 73 % relative error reduction. A teammate built the model in KNIME; the dashboard is mine.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-header">
+      <div class="role-left">
+        <span class="role-company">Cocktail Census — voting app</span>
+        <span class="role-sub">Self-initiated · Supabase · React</span>
+      </div>
+      <span class="role-date">2025 – 2026</span>
+    </div>
+    <div class="role-title">React/TypeScript · Supabase · Python</div>
+    <ul class="bullets">
+      <li>Data model for anonymous agree/disagree votes; 19 SQL migrations, no identity column in the vote table.</li>
+      <li>100 curated recipes drawn from 8,816 recipe rows, plus a derived garnish taxonomy. The app is built but not published yet — it has no domain; the votes are not analysed.</li>
+    </ul>
+  </div>
+
+</div>
+
 <div class="section">
   <div class="section-title">Education & Certificates</div>
   <div class="edu-item">
-    <div class="edu-inst">Smart Future Campus <span class="edu-sub">(formerly DataCraft Academy)</span></div>
-    <div class="edu-date">2024 – 2025</div>
-    <div class="edu-degree">Data Analyst — Full-time Bootcamp (completed)</div>
+    <div class="edu-inst">DataCraft Academy <span class="edu-sub">(now Smart Future Campus)</span></div>
+    <div class="edu-date">09/2024 – 08/2025</div>
+    <div class="edu-degree">Data Analyst — Full-time, completed</div>
     <div class="edu-detail">Python · SQL · Power BI · Machine Learning · Remote, Munich</div>
   </div>
   <div class="edu-item">
     <div class="edu-inst">DataCamp</div>
     <div class="edu-date">Ongoing</div>
-    <div class="edu-degree">Certificates: Python, Pandas & Data Classicing, SQL Fundamentals</div>
+    <div class="edu-degree">Certificates: Python, Pandas & Data Cleaning, SQL Fundamentals</div>
   </div>
   <div class="edu-item">
     <div class="edu-inst">Universidad Complutense de Madrid</div>
@@ -219,6 +269,11 @@ body{
     <div class="edu-inst">CES Santiago Rusiñol, Aranjuez</div>
     <div class="edu-date">2008</div>
     <div class="edu-degree">Bachillerato (Abitur equivalent)</div>
+  </div>
+<div class="edu-item">
+    <div class="edu-inst">IHK</div>
+    <div class="edu-date">06/2025</div>
+    <div class="edu-degree">Data Analyst — IHK certification (group project)</div>
   </div>
 </div>
 
