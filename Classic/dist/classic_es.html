@@ -6,11 +6,11 @@
 <title>Bernardo Pingarron — Currículum</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
-html { font-size: 16px; }
+html { font-size: 14px; }
 @media (max-width: 768px) { html { font-size: 13px; } }
 @media (max-width: 480px) { html { font-size: 10px; } }
 @media (max-width: 375px) { html { font-size: 7.5px; } }
-@media print { html { font-size: 16px !important; } }
+@media print { html { font-size: 14px !important; } }
 
 /* ── A4 exact box ── */
 @page { size: A4 portrait; margin: 0; }
@@ -19,6 +19,8 @@ html { font-size: 16px; }
 @media print {
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   body { border: none !important; box-shadow: none !important; }
+  .mobile-wrapper { padding: 0 !important; display: block !important; }
+  .a4-container { border: none !important; box-shadow: none !important; min-height: 0 !important; }
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -34,7 +36,7 @@ html { font-size: 16px; }
 body {
   font-family: 'DM Sans', sans-serif;
   font-size: 0.6875rem;
-  line-height: 1.5;
+  line-height: 1.4;
   color: var(--dark);
   background: #fff;
   width: 100%;
@@ -52,9 +54,9 @@ body {
   padding: 1.25rem 0;
 }
 .a4-container {
-  width: 49.625rem;
-  min-height: 70.1875rem;
-  padding: 0.3125rem 1.25rem 1.25rem;
+  width: 210mm;
+  min-height: 296.8mm;
+  padding: 0.25rem 1rem 0.75rem;
   border: 1px solid #bbb;
   box-shadow: 0 0.125rem 0.75rem rgba(0,0,0,0.12);
   background: #fff;
@@ -67,7 +69,7 @@ body {
 .header {
   display: grid;
   grid-template-columns: 1fr auto;
-  margin-bottom: 9px;
+  margin-bottom: 6px;
   padding-bottom: 2px;
   border-bottom: 2px solid var(--accent);
 }
@@ -103,20 +105,20 @@ body {
 .contact-col a { color: var(--mid); text-decoration: none; }
 
 /* ── Sections ── */
-.section { margin-bottom: 6px; }
+.section { margin-bottom: 3px; }
 .section-title {
   font-family: 'Cormorant Garamond', serif;
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--accent);
   letter-spacing: 0.5px;
-  margin-bottom: 4px;
-  padding-bottom: 2px;
+  margin-bottom: 3px;
+  padding-bottom: 1px;
   border-bottom: 0.5px solid var(--rule);
 }
 
 /* ── Profile ── */
-.profile-text { font-size: 0.6875rem; color: var(--dark); line-height: 1.55; }
+.profile-text { font-size: 0.6875rem; color: var(--dark); line-height: 1.4; }
 
 /* ── Skills ── */
 .skill-row { display: flex; padding: 1.5px 0; }
@@ -132,7 +134,7 @@ body {
 .skill-val { font-size: 0.65625rem; color: var(--dark); }
 
 /* ── Experience ── */
-.role { margin-bottom: 6px; }
+.role { margin-bottom: 2.5px; }
 .role:last-child { margin-bottom: 0; }
 .role-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5px; }
 .role-left { display: flex; align-items: baseline; gap: 5px; }
@@ -144,7 +146,7 @@ body {
 .bullets li {
   font-size: 0.65625rem;
   color: var(--dark);
-  line-height: 1.5;
+  line-height: 1.4;
   padding-left: 12px;
   position: relative;
   margin-bottom: 0.5px;
@@ -157,7 +159,7 @@ body {
 }
 
 /* ── Education ── */
-.edu-item { margin-bottom: 4px; }
+.edu-item { margin-bottom: 2px; }
 .edu-item:last-child { margin-bottom: 0; }
 .edu-header { display: flex; justify-content: space-between; align-items: baseline; }
 .edu-inst { font-size: 0.6875rem; font-weight: 600; color: var(--black); }
@@ -325,7 +327,7 @@ body {
 
 <!-- EDUCATION -->
 <!-- PROJECTS -->
-<div class="section" style="page-break-before: always; break-before: page;">
+<div class="section">
   <div class="section-title">Proyectos</div>
   <div class="role">
     <div class="role-header">
@@ -379,18 +381,6 @@ body {
 
   <div class="edu-item">
     <div class="edu-header">
-      <div>
-        <span class="edu-inst">DataCraft Academy</span>
-        <span class="edu-sub">(hoy Smart Future Campus)</span>
-      </div>
-      <span class="edu-date">09/2024 – 08/2025</span>
-    </div>
-    <div class="edu-degree">Data Analyst — Jornada completa, completado</div>
-    <div class="edu-detail">Python · SQL · Power BI · Machine Learning · Remoto, Múnich</div>
-  </div>
-
-  <div class="edu-item">
-    <div class="edu-header">
       <span class="edu-inst">DataCamp</span>
       <span class="edu-date">En curso</span>
     </div>
@@ -412,7 +402,8 @@ body {
     </div>
     <div class="edu-degree">Bachillerato</div>
   </div>
-<div class="edu-item">
+
+  <div class="edu-item">
     <div class="edu-header">
       <span class="edu-inst">IHK</span>
       <span class="edu-date">06/2025</span>

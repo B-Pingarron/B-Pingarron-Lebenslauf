@@ -36,4 +36,4 @@ msedge --headless=new --disable-gpu --no-pdf-header-footer \
 
 ## Companion
 
-`../Classic/` is the two-page long form carrying the same facts.
+`../Classic/` is the text-first one-page companion carrying the same facts.
