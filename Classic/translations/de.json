@@ -38,7 +38,7 @@
   "proj_3_date": "2025 – 2026",
   "proj_3_stack": "React/TypeScript · Supabase · Python",
   "proj_3_bullet_1": "Datenmodell für anonyme Ja/Nein-Abstimmungen; 19 SQL-Migrationen, kein Identitätsfeld in der Vote-Tabelle.",
-  "proj_3_bullet_2": "100 kuratierte Rezepte aus 8.816 Rezeptzeilen, dazu eine abgeleitete Garnitur-Taxonomie. Die App ist gebaut, aber noch nicht veröffentlicht — es fehlt eine Domain; die Stimmen sind nicht ausgewertet.",
+  "proj_3_bullet_2": "100 kuratierte Rezepte aus 8.816 Rezeptzeilen, dazu eine abgeleitete Garnitur-Taxonomie. Die App ist gebaut und auf GitHub Pages online — ohne eigene Domain; die Stimmen sind nicht ausgewertet.",
   "role_1_company": "DataCraft Academy",
   "role_1_sub": "heute Smart Future Campus · Remote, München",
   "role_1_date": "2024 – 2025",
@@ -96,5 +96,8 @@
   "lang_2_name": "Englisch",
   "lang_2_level": "— C2 (fließend)",
   "lang_3_name": "Spanisch",
-  "lang_3_level": "— Muttersprache"
+  "lang_3_level": "— Muttersprache",
+  "proj_1_url": "https://github.com/B-Pingarron/Redezeit-Analyse",
+  "proj_2_url": "https://github.com/B-Pingarron/FlexAppeal-Churn-Analyse",
+  "proj_3_url": "https://b-pingarron.github.io/Cocktail-Census/"
 }

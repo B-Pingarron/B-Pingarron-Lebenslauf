@@ -84,6 +84,9 @@ body{
 /* Desktop link */
 .desktop-link{text-align:center;margin-top:1rem;font-family:'DM Sans',sans-serif;font-size:0.625rem;}
 .desktop-link a{color:var(--mid);text-decoration:none;border-bottom:1px dotted var(--rule);}
+
+a.proj-link { text-decoration: none; }
+a.proj-link:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -201,7 +204,7 @@ body{
   <div class="role">
     <div class="role-header">
       <div class="role-left">
-        <span class="role-company">{{proj_1_name}}</span>
+        <a class="role-company proj-link" href="{{proj_1_url}}" target="_blank" rel="noopener">{{proj_1_name}}</a>
         <span class="role-sub">{{proj_1_sub}}</span>
       </div>
       <span class="role-date">{{proj_1_date}}</span>
@@ -216,7 +219,7 @@ body{
   <div class="role">
     <div class="role-header">
       <div class="role-left">
-        <span class="role-company">{{proj_2_name}}</span>
+        <a class="role-company proj-link" href="{{proj_2_url}}" target="_blank" rel="noopener">{{proj_2_name}}</a>
         <span class="role-sub">{{proj_2_sub}}</span>
       </div>
       <span class="role-date">{{proj_2_date}}</span>
@@ -231,7 +234,7 @@ body{
   <div class="role">
     <div class="role-header">
       <div class="role-left">
-        <span class="role-company">{{proj_3_name}}</span>
+        <a class="role-company proj-link" href="{{proj_3_url}}" target="_blank" rel="noopener">{{proj_3_name}}</a>
         <span class="role-sub">{{proj_3_sub}}</span>
       </div>
       <span class="role-date">{{proj_3_date}}</span>
